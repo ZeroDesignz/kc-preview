@@ -1,4 +1,5 @@
 {
   "cleanUrls": true,
+  "redirects": [{ "source": "/light", "destination": "/", "permanent": false }],
   "headers": [{ "source": "/(.*)", "headers": [{ "key": "X-Robots-Tag", "value": "noindex, nofollow" }] }]
 }
