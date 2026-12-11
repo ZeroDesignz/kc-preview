@@ -106,13 +106,13 @@ h1,h2,h3{text-wrap:balance}p,li,figcaption{text-wrap:pretty}
 .tcols{display:flex;border-top:1px solid #F1D8C4;padding-top:28px}
 .tside{flex:1 1 0;display:flex;flex-direction:column;gap:14px}
 .tside:first-child{padding-right:44px}.tside+.tside{padding-left:44px;border-left:1px solid #F1D8C4}
-.tside h3{margin:0;font-family:'Newsreader',Georgia,serif;font-weight:400;font-size:23px;color:#B83A47}
+.tside h3{margin:0;font-family:'Newsreader',Georgia,serif;font-weight:400;font-size:clamp(26px,2.4vw,30px);color:#B83A47}
 .tside ol{list-style:none;margin:0;padding:0}
-.tside li{display:grid;grid-template-columns:46px minmax(0,1fr);gap:12px;align-items:start;padding:18px 0 16px;border-top:1px solid #F1D8C4;font-size:17px;line-height:1.5;color:#1A1030}
-.tnum{font-family:'Newsreader',Georgia,serif;font-weight:300;font-size:37px;line-height:34px;letter-spacing:-.04em;color:#C2404C;opacity:.7;font-variant-numeric:lining-nums tabular-nums}
+.tside li{display:grid;grid-template-columns:60px minmax(0,1fr);gap:16px;align-items:baseline;padding:22px 0 18px;border-top:1px solid #F1D8C4;font-family:'Newsreader',Georgia,serif;font-size:clamp(20px,1.9vw,24px);line-height:1.35;color:#1A1030;text-wrap:pretty}
+.tnum{font-family:'Newsreader',Georgia,serif;font-weight:300;font-size:44px;line-height:1;letter-spacing:-.04em;color:#C2404C;opacity:.7;font-variant-numeric:lining-nums tabular-nums}
 .o7{animation-duration:22s;animation-delay:-7s}
 @media (max-width:860px){
-.tcard{padding:32px 24px 20px!important}.tcols{flex-direction:column;gap:28px}.tside:first-child,.tside+.tside{padding:0;border-left:0}
+.tcard{padding:32px 24px 20px!important}.tside li{grid-template-columns:44px minmax(0,1fr)!important;gap:12px!important;font-size:20px!important}.tnum{font-size:34px!important}.tcols{flex-direction:column;gap:28px}.tside:first-child,.tside+.tside{padding:0;border-left:0}
 #topic>div{padding:90px 20px!important}
 .hero16{display:block!important;height:auto!important;min-height:0!important}
 .hero16 .heroimg{position:relative!important;right:auto!important;width:100%!important;height:clamp(290px,56vw,560px)!important;object-position:50% 40%!important;-webkit-mask-image:linear-gradient(#000 72%,transparent)!important;mask-image:linear-gradient(#000 72%,transparent)!important}
@@ -201,11 +201,11 @@ h1,h2,h3{text-wrap:balance}p,li,figcaption{text-wrap:pretty}
 <section id="topic" style="position: relative; overflow: hidden; background: linear-gradient(180deg, #FFF7EE 0%, #F7D9D2 18%, #E9A6A4 50%, #F7D9D2 82%, #FFF7EE 100%)">
 <span class="orb o7" aria-hidden="true" style="position: absolute; width: 520px; height: 520px; right: -100px; top: 60px; border-radius: 50%; background: radial-gradient(circle, rgba(232,144,106,.55), rgba(232,144,106,0) 68%)"></span>
 <div style="position: relative; max-width: 1280px; margin: 0 auto; box-sizing: border-box; padding: 140px 40px; display: flex; flex-direction: column; gap: 28px">
-<p style="font-family: 'Newsreader', Georgia, serif; font-style: italic; font-size: 24px; color: #7E2F45">This week’s topic</p>
+<h2 style="font-family: 'Newsreader', Georgia, serif; font-weight: 300; font-size: clamp(40px, 4.6vw, 64px); line-height: 1; letter-spacing: -0.035em; color: #1A1030">This week’s <em style="color: #B83A47">topic</em></h2>
 <div class="glass tcard" style="position: relative; overflow: hidden; display: flex; flex-direction: column; gap: 32px; padding: 52px 60px 44px; border-radius: 28px">
 <div style="display: flex; flex-direction: column; gap: 12px">
-<h2 style="font-family: 'Newsreader', Georgia, serif; font-weight: 400; font-size: clamp(30px, 3.4vw, 46px); line-height: 1.1; letter-spacing: -0.015em; color: #1A1030; text-wrap: balance">Sexuality as Information, Not Identity</h2>
-<p style="font-size: 17px; font-weight: 500; color: #5C4A63"><span class="next-long"><span class="next-date-long">Saturday</span></span>&nbsp;·&nbsp; 12:00&nbsp;PM&nbsp;ET&nbsp;&nbsp;·&nbsp; Online (free)</p>
+<h2 style="font-family: 'Newsreader', Georgia, serif; font-weight: 400; font-size: clamp(32px, 3.6vw, 50px); line-height: 1.1; letter-spacing: -0.015em; color: #1A1030; text-wrap: balance">Sexuality as Information, Not Identity</h2>
+<p style="font-size: 19px; font-weight: 500; color: #5C4A63"><span class="next-long"><span class="next-date-long">Saturday</span></span>&nbsp;·&nbsp; 12:00&nbsp;PM&nbsp;ET&nbsp;&nbsp;·&nbsp; Online (free)</p>
 </div>
 <div class="tcols">
 <div class="tside"><h3>Self-Reflection</h3><ol><li><span class="tnum" aria-hidden="true">01</span><span>What do I believe my desires say about who I am?</span></li><li><span class="tnum" aria-hidden="true">02</span><span>Where do I feel pressure to label myself?</span></li><li><span class="tnum" aria-hidden="true">03</span><span>How do labels help me feel safe?</span></li><li><span class="tnum" aria-hidden="true">04</span><span>Where do labels become restrictive?</span></li></ol></div>
