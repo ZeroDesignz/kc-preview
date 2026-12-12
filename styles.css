@@ -1,6 +1,23 @@
 /* Kink Collective - Conscious Conversations
    Base page styles first, then our updates in the order they were made. */
 
+/* ============================================================
+   LAYOUT CONTROLS: change these numbers to adjust the side padding.
+   The header toolbar and the rest of the page are set separately.
+   ============================================================ */
+:root{
+  /* Header toolbar (logo + menu) */
+  --header-max:1280px;        /* widest the header content can get, padding included */
+  --header-pad:40px;          /* left/right padding, desktop */
+  --header-pad-mobile:40px;   /* left/right padding, phones (860px and below) */
+
+  /* Everything else (hero, sections, cards, footer) */
+  --site-max:1280px;          /* widest the page content can get, padding included */
+  --site-pad:40px;            /* left/right padding, desktop */
+  --site-pad-mobile:40px;     /* left/right padding, phones (860px and below) */
+}
+@media (max-width:860px){:root{--header-pad:var(--header-pad-mobile);--site-pad:var(--site-pad-mobile)}}
+
 /* ---- base ---- */
 /* VOICE intimate, warm, adult. IDEA the real Conscious Conversations page with the new weekly topic card in place.
 PICTURE their own portraits and gold dust. COLOUR AND TYPE the page's own, nothing added. LAYOUT the page's own order and 1280 grid. */
@@ -38,7 +55,7 @@ h1{max-width:13.500em;margin:18px 0 24px;font-size:clamp(42px,5.500vw,80px);line
 h1 em{font-style:normal;color:#F4A88A}
 .hero p{max-width:590px;margin-bottom:24px;font-size:19px;font-weight:500}
 .facts{border-bottom:1px solid #F1D8C4}
-.facts dl{display:grid;grid-template-columns:repeat(4,1fr);gap:16px 20px;max-width:1280px;margin:0 auto;padding:28px 40px}
+.facts dl{display:grid;grid-template-columns:repeat(4,1fr);max-width:1280px;margin:0 auto;padding:28px 40px}
 dt{font-size:15px;color:#5C4A63}
 dd{margin:0;font-size:18px;font-weight:500}
 .rose{position:relative;overflow:hidden;background:linear-gradient(180deg,#B83A47 0%,#B83A47 70%,#D9707A 84%,#F3C2B8 93%,#FFF7EE 100%)}
@@ -66,7 +83,7 @@ figure img{width:100%;aspect-ratio:4/5;object-fit:cover;object-position:center t
 /* The topic section: container settings from the Elementor layout, then the approved card CSS */
 .kcx-tw{position:relative;z-index:1;max-width:1360px;margin:0 auto;padding:112px 40px 190px;display:flex;flex-direction:column;gap:36px}
 .kcx-tw-card{display:flex;flex-direction:column;gap:36px;padding:52px 60px 44px}
-.kcx-tw-head{display:flex;flex-direction:column;gap:12px}
+.kcx-tw-head{display:flex;flex-direction:column;gap:12px;padding: 0 20px;}
 .kcx-tw-cols{display:flex;padding-top:32px}
 .kcx-tw-side{flex:1 1 0;display:flex;flex-direction:column}
 .kcx-tw-side:first-child{padding-right:44px}
@@ -249,8 +266,8 @@ summary{min-height:84px}
 .sig{font:400 64px/1.1 "Mrs Saint Delafield",cursive!important;color:#C2404C!important;margin:10px 0 4px!important;word-spacing:.28em}
 .invite .sm{font-size:15px;color:#1A1030;margin-bottom:20px}
 .invite .help{color:#1A1030}
-footer{padding:60px 0 36px}
-.cols{display:grid;grid-template-columns:1.600fr 1fr 1fr 1fr;gap:40px 50px;align-items:start}
+footer{padding:60px 40px 36px}
+.cols{display:grid;grid-template-columns:1.600fr 1fr 1fr 1fr;gap:40px 50px;align-items:start;padding: 0 40px;}
 .cols img{width:min(400px,100%);height:auto;margin-bottom:12px}
 .cols p{max-width:310px;font-size:15px;color:#5C4A63}
 .cols h3{line-height:24px!important;font:600 16px "Hanken Grotesk",sans-serif;margin-bottom:8px}
@@ -264,7 +281,7 @@ footer{padding:60px 0 36px}
 .why,.pod,.join{gap:40px}
 .links{gap:18px}
 }
-@media(max-width:860px){.in{padding-inline:20px}
+@media(max-width:860px){.in{padding-inline:40px}
 .bar .btn{display:none}
 .menu{display:block}
 .bar .in{flex-wrap:wrap;gap:0 12px;min-height:70px}
@@ -285,7 +302,6 @@ figure{max-width:420px;margin:0 auto}
 summary{font-size:20px;min-height:60px;padding:12px 16px 12px 20px}
 details p{padding:2px 20px 20px}
 .close .in{padding-block:64px 72px}
-.invite{padding:30px 24px}
 .cols{grid-template-columns:repeat(3,1fr);gap:32px 24px}
 .cols>div:first-child{grid-column:1/-1}
 .cols img{width:280px}
@@ -582,7 +598,7 @@ details:hover{transform:translateY(-2px);box-shadow:inset 0 1px 0 #fff,0 16px 40
 /* Each question is its own white glass bar */
 .kc-cc.kc-cc.kc-cc.kc-cc.kc-cc .kcx-tw-q :is(ol,ul){display:flex!important;flex-direction:column;gap:12px}
 .kc-cc.kc-cc.kc-cc.kc-cc.kc-cc .kcx-tw-q li{background:linear-gradient(180deg,rgba(255,255,255,.86),rgba(255,255,255,.7))!important;-webkit-backdrop-filter:blur(14px) saturate(1.4);backdrop-filter:blur(14px) saturate(1.4);border:1px solid rgba(255,255,255,.75)!important;border-top-color:rgba(255,255,255,.95)!important;border-radius:16px!important;box-shadow:inset 0 1px rgba(255,255,255,.8),0 6px 16px rgba(74,44,42,.10);padding:16px 22px!important;min-height:0!important;align-items:center!important}
-.kc-cc.kc-cc.kc-cc.kc-cc.kc-cc .kcx-tw-side h4{margin-bottom:16px!important}
+.kc-cc.kc-cc.kc-cc.kc-cc.kc-cc .kcx-tw-side h4{margin-bottom:0px!important}
 @media (max-width:860px){.kc-cc.kc-cc.kc-cc.kc-cc.kc-cc .kcx-tw-q li{padding:14px 16px!important}
 }
 .kc-cc.kc-cc.kc-cc.kc-cc.kc-cc .kcx-tw-q li{margin:0 5px!important}
@@ -594,7 +610,7 @@ main h2,main h2 em,.kc-cc.kc-cc.kc-cc.kc-cc.kc-cc .kcx-tw-label h2{font-weight:4
 .close .invite .sig{color:#F6C744!important;text-shadow:0 0 10px rgba(14,7,9,.55),0 0 24px rgba(14,7,9,.35),0 1px 2px rgba(14,7,9,.4)!important}
 /* ---- kc-label ---- */
 /* "This week's topic" now sits inside the rose card as its first line */
-.kc-cc.kc-cc.kc-cc.kc-cc.kc-cc .kcx-tw-card .kcx-tw-label h2{color:#FFF7EE!important;margin:0 0 14px!important}
+.kc-cc.kc-cc.kc-cc.kc-cc.kc-cc .kcx-tw-card .kcx-tw-label h2{color:#fee8cc!important;}
 /* ---- kc-yinset ---- */
 /* Yellow question card sits 10px inside the rose card on each side */
 .kc-cc.kc-cc.kc-cc.kc-cc.kc-cc .kcx-tw-cols{margin-left:-51px!important;margin-right:-51px!important}
@@ -613,7 +629,7 @@ main h2,main h2 em,.kc-cc.kc-cc.kc-cc.kc-cc.kc-cc .kcx-tw-label h2{font-weight:4
 /* ---- kc-polish ---- */
 /* Polish pass */
 /* Rose card: the yellow card sits 10px from the bottom too, matching its sides */
-.kc-cc.kc-cc.kc-cc.kc-cc.kc-cc .kcx-tw-card{padding-bottom:10px!important}
+.kc-cc.kc-cc.kc-cc.kc-cc.kc-cc .kcx-tw-card{padding-bottom:30px!important}
 /* Question numbers: readable on the white cards */
 .kc-cc.kc-cc.kc-cc.kc-cc.kc-cc .kcx-tw-q li::before{color:rgba(74,44,42,.72)!important}
 /* Open FAQ: full rose outline instead of a bar down one side */
@@ -630,23 +646,23 @@ details:not([open]):hover{box-shadow:inset 0 0 0 1px rgba(184,58,71,.3),inset 0 
 .close .invite{background:linear-gradient(180deg,rgba(255,255,255,.46),rgba(255,247,238,.32) 45%,rgba(255,247,238,.44))!important}
 /* Red card lettering flush left, on the same line as the white question cards (30px in) */
 .kc-cc.kc-cc.kc-cc.kc-cc.kc-cc .kcx-tw-card{padding-left:30px!important;padding-right:30px!important}
-.kc-cc.kc-cc.kc-cc.kc-cc.kc-cc .kcx-tw-cols{margin-left:-20px!important;margin-right:-20px!important}
+.kc-cc.kc-cc.kc-cc.kc-cc.kc-cc .kcx-tw-cols{margin-left:0px!important;margin-right:0px!important}
 /* Date line sits 20px above the yellow card */
 .kc-cc.kc-cc.kc-cc.kc-cc.kc-cc .kcx-tw-card{gap:20px!important}
 /* Section 3 (podcast): 50px at the bottom */
-.pod{padding-bottom:50px!important}
-@media (min-width:861px){.pod{padding-bottom:46px!important}
+
+@media (min-width:861px){.pod{}
 }
 /* Red topic card starts 50px below the podcast content (the podcast bottom space is the whole gap) */
 .kc-cc.kc-cc.kc-cc.kc-cc.kc-cc .kcx-tw{padding-top:0!important}
 /* 50px between every section from the podcast down */
-.pod{padding-top:50px!important}
 .kc-cc.kc-cc.kc-cc.kc-cc.kc-cc .kcx-tw{padding-bottom:50px!important}
 .start .in{padding-top:0!important;padding-bottom:50px!important}
-.first{padding-top:0!important;padding-bottom:50px!important}
+.first{padding-top:50px!important;padding-bottom:50px!important}
 .close .in{padding-top:50px!important;padding-bottom:50px!important}
 /* By taking part: keep the soft glows inside the section now that it has less padding, so its edges blend */
 .start{background:linear-gradient(#FFF7EE,#FEE8CC 30%,#FEE8CC 70%,#FFF7EE)!important}
+.start{padding:50px 0 !important}
 .start::before{width:380px!important;height:380px!important;top:calc(50% - 190px)!important;left:-140px!important}
 .start::after{width:380px!important;height:380px!important;bottom:calc(50% - 190px)!important;right:-120px!important}
 /* Let the topic card shadow fall softly onto the next section instead of being cut off */
@@ -658,3 +674,14 @@ details:not([open]):hover{box-shadow:inset 0 0 0 1px rgba(184,58,71,.3),inset 0 
 .hero .facts .facts-row{padding:20px 20px 20px 28px!important}
 }
 
+/* ---- layout controls applied (values live at the top of this file) ---- */
+.bar .in{max-width:var(--header-max)!important;padding-inline:var(--header-pad)!important}
+main .in,footer .in{max-width:var(--site-max)!important;padding-inline:var(--site-pad)!important}
+.kc-cc.kc-cc.kc-cc.kc-cc.kc-cc .kcx-tw{max-width:var(--site-max)!important;padding-left:var(--site-pad)!important;padding-right:var(--site-pad)!important}
+@media (min-width:861px){
+.hero .in>.pill{left:var(--site-pad)!important}
+.hero .in>.hero-intro{right:var(--site-pad)!important}
+/* the glass bar runs 20px past the content edge on each side, in the hero and when it sticks */
+.hero .facts{width:min(calc(var(--site-max) - 2 * var(--site-pad) + 40px),calc(100% - 2 * var(--site-pad) + 40px))!important}
+.facts-sticky{left:calc(max(var(--site-pad),calc((100% - var(--site-max)) / 2 + var(--site-pad))) - 20px)!important;right:calc(max(var(--site-pad),calc((100% - var(--site-max)) / 2 + var(--site-pad))) - 20px)!important}
+}
