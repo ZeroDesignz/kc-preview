@@ -797,8 +797,19 @@ section.first{position:relative;z-index:1}
 /* ---- closing card: clearer glass, no white edge ---- */
 .close .invite{border:0!important;outline:0;
   background:linear-gradient(160deg,rgba(255,255,255,.22) 0%,rgba(255,250,240,.08) 40%,rgba(255,247,238,.04) 70%,rgba(255,247,238,.10) 100%)!important;
-  -webkit-backdrop-filter:blur(6px) saturate(1.3)!important;backdrop-filter:blur(6px) saturate(1.3)!important;
+  -webkit-backdrop-filter:blur(6px) saturate(1.3)!important;backdrop-filter:blur(4px) saturate(2.5)!important;
   box-shadow:0 30px 70px rgba(26,16,48,.22)!important}
+
+/* ---- By taking part: 3D lens card carousel (after "3D Optical Lens Card Carousel" by Sumit, CodePen) ----
+   The carousel draws itself only where WebGL works; everywhere else the four tiles above stay as they are. */
+.lens{display:none}
+.start.lens-on .lens{display:block;position:relative;height:clamp(460px,38vw,560px);margin-top:10px;cursor:grab;outline:none}
+.start.lens-on .lens:focus-visible{box-shadow:inset 0 0 0 3px rgba(184,58,71,.5)}
+.lens-canvas{display:block;width:100%;height:100%;touch-action:pan-y}
+.lens-live{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+/* the tiles stay in the page for screen readers and search, out of sight */
+.start.lens-on .in ul{position:absolute!important;width:1px!important;height:1px!important;overflow:hidden!important;clip:rect(0 0 0 0)!important;margin:0!important}
+@media (max-width:860px){.start.lens-on .lens{height:460px}}
 
 /* ---- layout controls applied (values live at the top of this file) ---- */
 .bar .in{max-width:var(--header-max)!important;padding-inline:var(--header-pad)!important}

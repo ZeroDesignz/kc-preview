@@ -1,0 +1,249 @@
+/* Kink Collective - "By taking part, you can start…" lens carousel
+   A 3D optical lens card carousel (after "3D Optical Lens Card Carousel" by Sumit on CodePen),
+   rebuilt without React, using the page's own four cards, words and colours.
+   The plain list in the HTML stays as the readable version; this draws the cards on top of it. */
+import * as THREE from "./vendor/three.module.min.js";
+
+/* ---------- The four cards: words from the page, colours from the site ---------- */
+const CARDS = [
+  { title: "Naming your truths", icon: "M4 5h16v11h-9l-4 3v-3H4zM8 9h8M8 12h5",
+    base: "#E59A36", blobs: [[.54,.14,.8,"246,199,68",.98],[.14,.86,.66,"232,144,106",.9],[.84,.78,.5,"255,247,238",.85],[.96,.96,.34,"201,70,90",.8],[.06,.06,.44,"244,168,138",.8]],
+    ink: "255,255,255", ringCore: "#F6C744", ringOuter: "#E8906A", ringOpacity: .5, haloA: "#F6C744", haloB: "#E8906A" },
+  { title: "Living authentically", icon: "M12 19s-7-4.4-7-9.2A3.8 3.8 0 0 1 12 8a3.8 3.8 0 0 1 7 1.8C19 14.6 12 19 12 19z",
+    base: "#B83A47", blobs: [[.12,.8,.8,"217,112,122",.9],[.86,.12,.62,"26,16,48",.85],[.5,.5,.44,"244,168,138",.55],[.08,.1,.46,"126,47,69",.75],[.9,.92,.4,"232,144,106",.6]],
+    ink: "255,247,238", ringCore: "#F4A88A", ringOuter: "#B83A47", ringOpacity: .62, haloA: "#C9465A", haloB: "#F4A88A" },
+  { title: "Interrupting old relationship patterns", icon: "M19 11a7 7 0 0 0-12.5-3.5L5 9M5 5v4h4M5 13a7 7 0 0 0 12.5 3.5L19 15M19 19v-4h-4",
+    base: "#E8906A", blobs: [[.5,.1,.76,"254,232,204",.9],[.1,.9,.62,"201,70,90",.8],[.55,.55,.46,"246,199,68",.5],[.92,.8,.5,"244,168,138",.75],[.95,.05,.36,"184,80,106",.55]],
+    ink: "255,255,255", ringCore: "#FAC1A9", ringOuter: "#E8906A", ringOpacity: .58, haloA: "#F4A88A", haloB: "#F6C744" },
+  { title: "Creating daily practices rooted in the change you want to see", icon: "M3 18h18M7 18a5 5 0 0 1 10 0M12 6v3M5 10l1.8 1.8M19 10l-1.8 1.8",
+    base: "#3A1830", blobs: [[.5,.62,.62,"184,58,71",.85],[.9,.9,.46,"246,199,68",.55],[.1,.1,.5,"26,16,48",.9],[.15,.75,.5,"126,47,69",.8],[.85,.15,.4,"184,80,106",.6]],
+    ink: "255,247,238", ringCore: "#B8506A", ringOuter: "#7E2F45", ringOpacity: .62, haloA: "#B8506A", haloB: "#F6C744" }
+];
+
+/* ---------- Card faces, drawn on a canvas ---------- */
+const TEX_W = 768, TEX_H = 924;
+const SERIF = 'Newsreader, Georgia, serif', SANS = '"Hanken Grotesk", system-ui, sans-serif';
+function blob(ctx, x, y, r, rgb, a) {
+  const g = ctx.createRadialGradient(x, y, 0, x, y, r);
+  g.addColorStop(0, `rgba(${rgb},${a})`); g.addColorStop(.5, `rgba(${rgb},${a * .5})`); g.addColorStop(1, `rgba(${rgb},0)`);
+  ctx.fillStyle = g; ctx.fillRect(0, 0, TEX_W, TEX_H);
+}
+function wrap(ctx, text, maxW) {
+  const words = text.split(" "), lines = []; let line = "";
+  for (const w of words) { const t = line ? line + " " + w : w; if (ctx.measureText(t).width > maxW && line) { lines.push(line); line = w; } else line = t; }
+  if (line) lines.push(line); return lines;
+}
+function drawCard(canvas, card, i, n) {
+  const ctx = canvas.getContext("2d"), w = TEX_W, h = TEX_H, padX = w * .082, topY = h * .112, bottomY = h * .916;
+  ctx.clearRect(0, 0, w, h);
+  ctx.fillStyle = card.base; ctx.fillRect(0, 0, w, h);
+  for (const [x, y, r, rgb, a] of card.blobs) blob(ctx, w * x, h * y, w * r, rgb, a);
+  const ink = a => `rgba(${card.ink},${a})`;
+  // top and bottom lines
+  ctx.textBaseline = "alphabetic"; ctx.textAlign = "left"; ctx.fillStyle = ink(.9);
+  ctx.font = `400 ${Math.round(w * .036)}px ${SANS}`;
+  ctx.fillText("By taking part,", padX, topY); ctx.fillText("you can start…", padX, topY + w * .0465);
+  ctx.textAlign = "right"; ctx.fillStyle = ink(.76); ctx.font = `400 ${Math.round(w * .025)}px ${SANS}`;
+  ctx.fillText(`${String(i + 1).padStart(2, "0")} / ${String(n).padStart(2, "0")}`, w - padX, topY);
+  ctx.textAlign = "left"; ctx.fillStyle = ink(.88); ctx.font = `400 ${Math.round(w * .036)}px ${SANS}`;
+  ctx.fillText("Conscious Conversations", padX, bottomY);
+  // centre: a ring of ticks around the card's icon
+  const cx = w * .5, cy = h * .34, radius = w * .16, ticks = 54, tickLen = w * .03, tickT = w * .0085;
+  ctx.save(); ctx.translate(cx, cy);
+  for (let k = 0; k < ticks; k++) {
+    const ang = -Math.PI + k / ticks * Math.PI * 2, top = Math.sin(-ang);
+    const a = top > -.1 ? .44 + .42 * Math.max(0, (top + .1) / 1.1) : .13 + .09 * Math.max(0, top + 1);
+    ctx.save(); ctx.rotate(ang); ctx.fillStyle = ink(a.toFixed(3)); ctx.beginPath();
+    ctx.roundRect ? ctx.roundRect(radius - tickLen / 2, -tickT / 2, tickLen, tickT, tickT / 2) : ctx.rect(radius - tickLen / 2, -tickT / 2, tickLen, tickT);
+    ctx.fill(); ctx.restore();
+  }
+  const s = w * .0068; ctx.scale(s, s); ctx.translate(-12, -12);
+  ctx.strokeStyle = ink(.95); ctx.lineWidth = 1.5; ctx.lineCap = "round"; ctx.lineJoin = "round";
+  ctx.stroke(new Path2D(card.icon)); ctx.restore();
+  // the card's words, large
+  ctx.textAlign = "center"; ctx.fillStyle = ink(.96);
+  let size = w * .088, lines;
+  do { ctx.font = `400 ${Math.round(size)}px ${SERIF}`; lines = wrap(ctx, card.title, w * .8); size *= .94; } while (lines.length > 3 && size > w * .05);
+  const lh = size / .94 * 1.08, startY = h * .64 - (lines.length - 1) * lh / 2;
+  lines.forEach((l, k) => ctx.fillText(l, cx, startY + k * lh));
+}
+
+/* ---------- Shaders (the lens warp, the halo, and the glows at the top and bottom) ---------- */
+const CARD_VS = `uniform float uWarpStart;uniform float uWarpEnd;varying vec2 vUv;varying float vWarp;varying float vWorldX;
+void main(){vUv=uv;vec4 wp=modelMatrix*vec4(position,1.0);float ed=max(0.0,abs(wp.x)-uWarpStart);
+float t=clamp(ed/max(0.001,uWarpEnd-uWarpStart),0.0,1.0);vWarp=t;vWorldX=wp.x;
+float bell=-0.055*sin(t*3.14159265*0.85)+0.74*pow(t,2.2);wp.y*=(1.0+bell);wp.z+=0.36*pow(t,1.9);
+gl_Position=projectionMatrix*viewMatrix*wp;}`;
+const CARD_FS = `uniform sampler2D uMap;uniform float uAspect;uniform float uPadUvX;uniform float uPadUvY;uniform float uOpacity;uniform float uTime;
+uniform vec3 uHaloColorA;uniform vec3 uHaloColorB;varying vec2 vUv;varying float vWarp;varying float vWorldX;
+float sdRB(vec2 p,vec2 b,float r){vec2 q=abs(p)-b+r;return min(max(q.x,q.y),0.0)+length(max(q,0.0))-r;}
+void main(){vec2 cu=vec2((vUv.x-uPadUvX)/(1.0-2.0*uPadUvX),(vUv.y-uPadUvY)/(1.0-2.0*uPadUvY));
+vec2 p=(cu-0.5)*vec2(uAspect,1.0);float d=sdRB(p,vec2(0.5*uAspect,0.5),0.044);float aa=0.0045;
+float mask=1.0-smoothstep(-aa,aa,d);float ws=smoothstep(0.04,0.96,vWarp);float dy=cu.y-0.5;
+float band=exp(-pow(dy*5.6,2.0));float side=sign(vWorldX);float face=gl_FrontFacing?1.0:-1.0;float od=side*face;
+vec2 su=cu;su.x-=od*ws*band*0.085;su.y+=dy*ws*band*0.22;vec3 color=vec3(0.0);
+if(ws>0.01){float ms=ws*(0.014+0.032*band);float ca=ws*(0.003+0.006*band);vec3 acc=vec3(0.0);float tw=0.0;
+for(int i=-6;i<=6;i++){float fi=float(i)/6.0;float wg=exp(-2.4*fi*fi);vec2 off=vec2(fi*ms*od,fi*ms*0.05*dy);
+acc.r+=texture2D(uMap,clamp(su+off+vec2(ca*od,0.0),0.002,0.998)).r*wg;acc.g+=texture2D(uMap,clamp(su+off,0.002,0.998)).g*wg;
+acc.b+=texture2D(uMap,clamp(su+off-vec2(ca*od,0.0),0.002,0.998)).b*wg;tw+=wg;}
+color=acc/tw;float rib=exp(-pow((dy+0.01*sin(uTime*1.2))*10.5,2.0));vec3 sc=mix(color*1.28+0.16,vec3(0.96,0.98,1.0),0.48);
+color=mix(color,sc,rib*ws*0.42);float sh=smoothstep(0.28,0.5,abs(dy));vec3 ip=mix(uHaloColorA,uHaloColorB,smoothstep(0.2,0.85,vWarp));
+color=mix(color,ip,sh*pow(ws,1.3)*0.32);}else{color=texture2D(uMap,clamp(su,0.001,0.999)).rgb;}
+if(gl_FrontFacing&&ws<0.05){color+=vec3(smoothstep(0.85,0.0,length(cu-vec2(0.25,0.85)))*0.04);}
+float oe=smoothstep(0.12,0.78,vWarp);float tb=smoothstep(0.18,0.5,abs(dy));
+float hf=exp(-max(d,0.0)*16.5)*oe*(0.25+0.75*tb);float hr=exp(-abs(d)*34.0)*oe*tb;
+vec3 hc=mix(uHaloColorA,uHaloColorB,clamp(smoothstep(0.0,0.08,max(d,0.0))*0.65+0.35*vWarp,0.0,1.0));
+float ha=clamp(hf*0.86+hr*0.6,0.0,0.95);float qe=min(min(vUv.x,1.0-vUv.x),min(vUv.y,1.0-vUv.y));ha*=smoothstep(0.0,0.09,qe);vec3 fc=mix(hc,color,mask);fc+=hc*hr*0.42*mask;
+float fa=max(mask,ha)*uOpacity;if(fa<0.004)discard;gl_FragColor=vec4(fc*fa,fa);}`;
+const RING_VS = `varying vec2 vUv;void main(){vUv=uv;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.0);}`;
+const RING_FS = `uniform vec3 uCoreColor;uniform vec3 uOuterColor;uniform float uIntensity;uniform float uTime;varying vec2 vUv;
+void main(){vec2 p=(vUv-0.5)*2.0;float r=length(p);if(r>=1.0)discard;float core=exp(-r*r*6.5);float mist=exp(-r*r*2.4)*0.55;
+float rip=exp(-pow((r-0.52)*3.8,2.0))*0.28;float br=0.94+0.06*sin(uTime*1.5-r*3.0);float den=(core*0.92+mist+rip)*br;
+float fe=smoothstep(1.0,0.18,r);vec3 col=mix(uCoreColor,uOuterColor,smoothstep(0.08,0.72,r));col=mix(col,vec3(1.0),core*0.22);
+float a=clamp(den*fe*uIntensity,0.0,0.92);if(a<0.002)discard;gl_FragColor=vec4(col*a,a);}`;
+
+/* ---------- Small helpers: a cubic-bezier tween in place of the original's motion library ---------- */
+function bezier(x1, y1, x2, y2) {
+  const cx = 3 * x1, bx = 3 * (x2 - x1) - cx, ax = 1 - cx - bx, cy = 3 * y1, by = 3 * (y2 - y1) - cy, ay = 1 - cy - by;
+  const X = t => ((ax * t + bx) * t + cx) * t, Y = t => ((ay * t + by) * t + cy) * t, dX = t => (3 * ax * t + 2 * bx) * t + cx;
+  return x => { let t = x; for (let i = 0; i < 8; i++) { const e = X(t) - x, d = dX(t); if (Math.abs(e) < 1e-5 || Math.abs(d) < 1e-6) break; t -= e / d; } return Y(Math.min(1, Math.max(0, t))); };
+}
+function tween(from, to, dur, ease, onUpdate, onDone) {
+  const f = bezier(...ease), t0 = performance.now(); let raf = 0, stopped = false;
+  const step = now => { if (stopped) return; const k = Math.min(1, (now - t0) / (dur * 1000)); onUpdate(from + (to - from) * f(k)); if (k < 1) raf = requestAnimationFrame(step); else onDone && onDone(); };
+  raf = requestAnimationFrame(step); return { stop() { stopped = true; cancelAnimationFrame(raf); } };
+}
+
+/* ---------- The carousel ---------- */
+function mount(container) {
+  const cards = CARDS, count = cards.length, calm = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const CARD_W = 1.88, CARD_H = 2.26, ASPECT = CARD_W / CARD_H, PAD_X = .19, PAD_Y = .21;
+  const PUX = PAD_X / (1 + 2 * PAD_X), PUY = PAD_Y / (1 + 2 * PAD_Y);
+  const scene = new THREE.Scene(), camera = new THREE.PerspectiveCamera(38, 4 / 3, .1, 50); camera.position.set(0, 0, 5.88);
+  const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true, powerPreference: "high-performance" });
+  renderer.setPixelRatio(Math.min(devicePixelRatio || 1, 2)); renderer.setClearColor(0x000000, 0);
+  renderer.domElement.className = "lens-canvas"; container.appendChild(renderer.domElement);
+
+  const ringGeo = new THREE.PlaneGeometry(3.2, .46);
+  const ringMat = () => new THREE.ShaderMaterial({ vertexShader: RING_VS, fragmentShader: RING_FS, transparent: true, depthWrite: false, premultipliedAlpha: true,
+    uniforms: { uCoreColor: { value: new THREE.Color(cards[0].ringCore) }, uOuterColor: { value: new THREE.Color(cards[0].ringOuter) }, uIntensity: { value: cards[0].ringOpacity }, uTime: { value: 0 } } });
+  const topMat = ringMat(), botMat = ringMat(), topRing = new THREE.Mesh(ringGeo, topMat), botRing = new THREE.Mesh(ringGeo, botMat);
+  topRing.position.set(0, 2.02, -.5); botRing.position.set(0, -2.02, -.5); topRing.renderOrder = botRing.renderOrder = 1; scene.add(topRing, botRing);
+
+  const cardGeo = new THREE.PlaneGeometry(CARD_W * (1 + PAD_X * 2), CARD_H * (1 + PAD_Y * 2), 64, 64);
+  const entries = cards.map((card, index) => {
+    const canvas = document.createElement("canvas"); canvas.width = TEX_W; canvas.height = TEX_H; drawCard(canvas, card, index, count);
+    const texture = new THREE.CanvasTexture(canvas); texture.colorSpace = THREE.SRGBColorSpace;
+    texture.anisotropy = Math.min(8, renderer.capabilities.getMaxAnisotropy()); texture.minFilter = THREE.LinearMipmapLinearFilter;
+    const material = new THREE.ShaderMaterial({ vertexShader: CARD_VS, fragmentShader: CARD_FS, transparent: true, depthWrite: false, premultipliedAlpha: true, side: THREE.DoubleSide,
+      uniforms: { uMap: { value: texture }, uAspect: { value: ASPECT }, uPadUvX: { value: PUX }, uPadUvY: { value: PUY }, uWarpStart: { value: 1.46 }, uWarpEnd: { value: 3.12 },
+        uOpacity: { value: 1 }, uTime: { value: 0 }, uHaloColorA: { value: new THREE.Color(card.haloA) }, uHaloColorB: { value: new THREE.Color(card.haloB) } } });
+    const mesh = new THREE.Mesh(cardGeo, material); mesh.userData = { index }; scene.add(mesh);
+    return { card, canvas, texture, material, mesh };
+  });
+  const redraw = () => entries.forEach((e, i) => { drawCard(e.canvas, e.card, i, count); e.texture.needsUpdate = true; });
+  if (document.fonts) Promise.all([document.fonts.load(`400 60px ${SERIF}`), document.fonts.load(`400 28px ${SANS}`)]).then(redraw, () => {});
+
+  let spacingX = 2.38;
+  const resize = () => {
+    const width = container.clientWidth || innerWidth, height = container.clientHeight || 560, aspect = width / Math.max(1, height);
+    renderer.setSize(width, height, false); camera.aspect = aspect;
+    const camZ = aspect < 1.15 ? 5.88 / Math.max(.58, aspect / 1.15) : 5.88; camera.position.z = camZ; camera.updateProjectionMatrix();
+    const vh = 2 * camZ * Math.tan(THREE.MathUtils.degToRad(camera.fov / 2)), halfW = vh * aspect / 2;
+    spacingX = THREE.MathUtils.clamp(halfW * .84, 2.02, 2.86);
+    const ws = Math.max(1.22, spacingX - .88), we = Math.max(ws + 1.25, halfW + .42);
+    entries.forEach(({ material }) => { material.uniforms.uWarpStart.value = ws; material.uniforms.uWarpEnd.value = we; });
+    const rd = camZ - topRing.position.z, rvh = 2 * rd * Math.tan(THREE.MathUtils.degToRad(camera.fov / 2)), rvw = rvh * aspect;
+    const ry = rvh * .505, sx = THREE.MathUtils.clamp(rvw * .28, .9, 1.85), sy = THREE.MathUtils.clamp(rvh * .16, .7, 1.25);
+    topRing.position.y = ry; botRing.position.y = -ry; topRing.scale.set(sx, sy, 1); botRing.scale.set(sx, sy, 1);
+  };
+  resize(); new ResizeObserver(resize).observe(container);
+
+  /* weighted friction physics and the autoplay choreography */
+  const FRICTION = 4.8, SPRING_K = 28, SPRING_D = 2 * Math.sqrt(SPRING_K);
+  const st = { scroll: 0, dragTarget: 0, prev: 0, vel: 0, smoothVel: 0, physics: false, last: 0, dragging: false, startX: 0, startScroll: 0,
+    lastX: 0, lastT: 0, dragVel: 0, moved: false, hx: 0, hy: 0, shx: 0, shy: 0, paused: calm };
+  let motion = null, resumeTimer = null, choreoTimer = null, step = 0;
+  const STEPS = [{ hold: 3200, delta: 1, dur: .95, ease: [.24, .92, .26, 1] }, { hold: 380, delta: 1, dur: 1, ease: [.24, .92, .26, 1] },
+    { hold: 2150, delta: 2, dur: 1.62, ease: [.38, 0, .14, 1] }, { hold: 1850, delta: 2, dur: 1.64, ease: [.38, 0, .14, 1] }, { hold: 1650, delta: 2, dur: 1.88, ease: [.34, .02, .16, 1] }];
+  const stopMotion = () => { if (motion) { motion.stop(); motion = null; } if (choreoTimer) { clearTimeout(choreoTimer); choreoTimer = null; } };
+  const glideTo = (target, dur = .9, ease = [.22, .95, .24, 1], done) => { stopMotion(); st.physics = false;
+    motion = tween(st.scroll, target, dur, ease, v => { st.scroll = v; }, () => { motion = null; done && done(); }); };
+  const choreo = () => { if (st.paused) return; const s = STEPS[step++ % STEPS.length];
+    choreoTimer = setTimeout(() => { if (!st.paused) glideTo(Math.round(st.scroll) + s.delta, s.dur, s.ease, choreo); }, s.hold); };
+  const pauseAuto = () => { st.paused = true; stopMotion(); if (resumeTimer) clearTimeout(resumeTimer);
+    if (!calm) resumeTimer = setTimeout(() => { st.paused = false; st.physics = false; choreo(); }, 5500); };
+
+  /* pointer, wheel and keyboard */
+  const ray = new THREE.Raycaster(), pv = new THREE.Vector2();
+  const ndc = (x, y) => { const r = renderer.domElement.getBoundingClientRect(); return { x: (x - r.left) / r.width * 2 - 1, y: -((y - r.top) / r.height) * 2 + 1 }; };
+  const phase = (i, s) => { let p = (i - s) % count; if (p > count / 2) p -= count; if (p < -count / 2) p += count; return p; };
+  const hit = (x, y) => { const n = ndc(x, y); pv.set(n.x, n.y); ray.setFromCamera(pv, camera);
+    const hs = ray.intersectObjects(entries.map(e => e.mesh), false); if (!hs.length) return null;
+    hs.sort((a, b) => b.object.renderOrder - a.object.renderOrder); const u = hs[0].uv;
+    const ux = (u.x - PUX) / (1 - 2 * PUX), uy = (u.y - PUY) / (1 - 2 * PUY); return ux < 0 || ux > 1 || uy < 0 || uy > 1 ? null : { index: hs[0].object.userData.index }; };
+  const dom = renderer.domElement;
+  dom.addEventListener("pointerdown", e => { if (e.button !== undefined && e.button !== 0) return; pauseAuto();
+    Object.assign(st, { dragging: true, physics: false, moved: false, startX: e.clientX, lastX: e.clientX, lastT: performance.now(), startScroll: st.scroll, dragTarget: st.scroll, dragVel: 0 });
+    container.style.cursor = "grabbing"; });
+  addEventListener("pointermove", e => {
+    const r = dom.getBoundingClientRect(); if (e.clientY >= r.top && e.clientY <= r.bottom) { const n = ndc(e.clientX, e.clientY); st.hx = n.x; st.hy = n.y; }
+    if (!st.dragging) return; const now = performance.now(), dt = Math.max(4, now - st.lastT), dx = e.clientX - st.lastX, total = e.clientX - st.startX;
+    if (Math.abs(total) > 5) st.moved = true; const sens = 1.95 / Math.max(340, container.clientWidth || 800);
+    st.dragTarget = st.startScroll - total * sens; st.dragVel = st.dragVel * .45 + (-dx * sens / (dt * .001)) * .55; st.lastX = e.clientX; st.lastT = now; });
+  const up = e => { if (!st.dragging) return; st.dragging = false; container.style.cursor = "";
+    if (!st.moved) { const h = hit(e.clientX, e.clientY); if (h) { const p = phase(h.index, st.scroll); if (Math.abs(p) > .35) { glideTo(Math.round(st.scroll + p), .92, [.22, .94, .24, 1]); return; } } }
+    st.vel = THREE.MathUtils.clamp(performance.now() - st.lastT > 90 ? 0 : st.dragVel, -11, 11); st.physics = true; };
+  addEventListener("pointerup", up); addEventListener("pointercancel", up);
+  dom.addEventListener("wheel", e => { if (Math.abs(e.deltaX) <= Math.abs(e.deltaY) || Math.abs(e.deltaX) < 2) return; // sideways swipes only, so the page still scrolls
+    e.preventDefault(); pauseAuto(); st.vel = THREE.MathUtils.clamp(st.vel + THREE.MathUtils.clamp(e.deltaX * .018, -3.6, 3.6), -9.5, 9.5); st.physics = true; }, { passive: false });
+  container.addEventListener("keydown", e => { if (e.key !== "ArrowRight" && e.key !== "ArrowLeft") return; e.preventDefault(); pauseAuto();
+    glideTo(Math.round(st.scroll) + (e.key === "ArrowRight" ? 1 : -1), .88, [.22, .94, .24, 1]); });
+
+  /* render loop, paused while the section is off screen */
+  const live = container.querySelector(".lens-live");
+  const tc = new THREE.Color(), to = new THREE.Color(), cc = new THREE.Color(cards[0].ringCore), co = new THREE.Color(cards[0].ringOuter);
+  let cop = cards[0].ringOpacity, raf = 0, visible = true, t0 = performance.now(), prevT = t0;
+  const frame = now => {
+    const dt = Math.min(.05, Math.max(.001, (now - prevT) * .001)); prevT = now; const el = (now - t0) * .001;
+    if (st.dragging) st.scroll += (st.dragTarget - st.scroll) * (1 - Math.exp(-18 * dt));
+    else if (st.physics) {
+      st.vel *= Math.exp(-FRICTION * dt); const snap = Math.round(st.scroll + st.vel / FRICTION), sp = Math.abs(st.vel);
+      if (sp < 2.2) { const mb = 1 - THREE.MathUtils.smoothstep(sp, .25, 2.2); st.vel += ((snap - st.scroll) * SPRING_K - st.vel * SPRING_D) * mb * dt; }
+      st.scroll += st.vel * dt; if (Math.abs(snap - st.scroll) < .0007 && Math.abs(st.vel) < .005) { st.scroll = snap; st.vel = 0; st.physics = false; }
+    }
+    st.smoothVel += ((st.scroll - st.prev) / dt - st.smoothVel) * (1 - Math.exp(-12 * dt)); st.prev = st.scroll;
+    const hf = 1 - Math.exp(-6 * dt); st.shx += (st.hx - st.shx) * hf; st.shy += (st.hy - st.shy) * hf;
+    const active = (Math.round(st.scroll) % count + count) % count;
+    if (active !== st.last) { st.last = active; if (live) live.textContent = `${active + 1} of ${count}: ${cards[active].title}`; }
+    const fl = Math.floor(st.scroll), fr = st.scroll - fl, A = cards[(fl % count + count) % count], B = cards[((fl + 1) % count + count) % count];
+    tc.set(A.ringCore).lerp(new THREE.Color(B.ringCore), fr); to.set(A.ringOuter).lerp(new THREE.Color(B.ringOuter), fr);
+    const lerp = 1 - Math.exp(-8 * dt); cc.lerp(tc, lerp); co.lerp(to, lerp); cop += (THREE.MathUtils.lerp(A.ringOpacity, B.ringOpacity, fr) - cop) * lerp;
+    const ri = cop * THREE.MathUtils.clamp(1 - Math.abs(st.smoothVel) * .42, .04, 1);
+    [topMat, botMat].forEach(m => { m.uniforms.uCoreColor.value.copy(cc); m.uniforms.uOuterColor.value.copy(co); m.uniforms.uIntensity.value = ri; m.uniforms.uTime.value = el; });
+    const cv = THREE.MathUtils.clamp(st.smoothVel, -4.5, 4.5), idle = calm ? 0 : 1;
+    entries.forEach(({ mesh, material }, i) => {
+      const p = phase(i, st.scroll), ap = Math.abs(p), cf = Math.max(0, 1 - ap * 2.2);
+      mesh.position.x = p * spacingX; mesh.position.y = Math.sin(el * 1.45 + i) * .02 * cf * idle;
+      mesh.position.z = -.34 * Math.min(1, ap * ap) - Math.min(.18, Math.abs(cv) * .032);
+      mesh.rotation.y = p * Math.PI + ((Math.sin(el * 1.1) * .04 * idle + st.shx * .075) * cf) - cv * .045;
+      mesh.rotation.x = (Math.cos(el * .85) * .016 * idle - st.shy * .04) * cf; mesh.rotation.z = -cv * .014 * cf;
+      const sc = THREE.MathUtils.lerp(1, .79, THREE.MathUtils.smoothstep(ap, .15, .95)); mesh.scale.set(sc, sc, 1);
+      const op = 1 - THREE.MathUtils.smoothstep(ap, 1.24, 1.56); material.uniforms.uOpacity.value = op; material.uniforms.uTime.value = el;
+      mesh.visible = op > .005; mesh.renderOrder = Math.round((2.5 - ap) * 100);
+    });
+    renderer.render(scene, camera); raf = visible ? requestAnimationFrame(frame) : 0;
+  };
+  new IntersectionObserver(es => { visible = es[es.length - 1].isIntersecting; if (visible && !raf) { prevT = performance.now(); raf = requestAnimationFrame(frame); } }, { rootMargin: "100px" }).observe(container);
+  raf = requestAnimationFrame(frame);
+  if (!calm) choreo();
+  return true;
+}
+
+/* Start it up; if WebGL is missing the plain list simply stays */
+(function () {
+  const section = document.querySelector(".start"), box = section && section.querySelector(".lens");
+  if (!box) return;
+  try { const t = document.createElement("canvas"); if (!(t.getContext("webgl2") || t.getContext("webgl"))) return; if (mount(box)) section.classList.add("lens-on"); }
+  catch (e) { console.warn("lens carousel off:", e); }
+})();
