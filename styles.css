@@ -3,7 +3,7 @@
 
 /* ============================================================
    LAYOUT CONTROLS: change these numbers to adjust the side padding.
-   The header toolbar and the rest of the page are set separately.
+   The header toolbar, page content, glass bar and footer are set separately.
    ============================================================ */
 :root{
   /* Header toolbar (logo + menu) */
@@ -11,12 +11,19 @@
   --header-pad:40px;          /* left/right padding, desktop */
   --header-pad-mobile:40px;   /* left/right padding, phones (860px and below) */
 
-  /* Everything else (hero, sections, cards, footer) */
+  /* Page content (hero text, sections, cards) */
   --site-max:1280px;          /* widest the page content can get, padding included */
-  --site-pad:40px;            /* left/right padding, desktop */
+  --site-pad:55px;            /* left/right padding, desktop */
   --site-pad-mobile:40px;     /* left/right padding, phones (860px and below) */
+
+  /* "Next circle" glass bar, in the hero and when it sticks under the header */
+  --bar-pad:40px;             /* the bar runs 20px past this line on each side */
+
+  /* Footer */
+  --footer-pad:40px;          /* left/right padding, desktop */
+  --footer-pad-mobile:40px;   /* left/right padding, phones */
 }
-@media (max-width:860px){:root{--header-pad:var(--header-pad-mobile);--site-pad:var(--site-pad-mobile)}}
+@media (max-width:860px){:root{--header-pad:var(--header-pad-mobile);--site-pad:var(--site-pad-mobile);--footer-pad:var(--footer-pad-mobile)}}
 
 /* ---- base ---- */
 /* VOICE intimate, warm, adult. IDEA the real Conscious Conversations page with the new weekly topic card in place.
@@ -696,18 +703,51 @@ details:not([open]):hover{box-shadow:inset 0 0 0 1px rgba(184,58,71,.3),inset 0 
 .kc-cc.kc-cc.kc-cc.kc-cc.kc-cc .kcx-tw-side+.kcx-tw-side{border-left-color:rgba(74,44,42,.22)!important}
 .kc-cc.kc-cc.kc-cc.kc-cc.kc-cc .kcx-tw-cols{box-shadow:inset 0 1px rgba(255,255,255,.6),0 18px 40px rgba(150,100,20,.22)!important}
 
-/* ---- topic questions: number and question centered in each card, across and up-down ---- */
-.kc-cc.kc-cc.kc-cc.kc-cc.kc-cc .kcx-tw-q li{display:flex!important;flex-direction:column;align-items:center!important;justify-content:center!important;text-align:center;gap:6px!important;text-wrap:balance}
-.kc-cc.kc-cc.kc-cc.kc-cc.kc-cc .kcx-tw-q li::before{flex:none;margin:0!important}
+/* ---- this week's topic label in rose ---- */
+.kc-cc.kc-cc.kc-cc.kc-cc.kc-cc .kcx-tw-card .kcx-tw-label h2{color:#B8506A!important}
+
+/* ---- closing card heading: Begin / with one / honest conversation. ---- */
+.close .invite h2 em{display:inline!important}
+
+/* ---- By taking part: four square tiles that warm from cream to rose, numbered 01-04 ---- */
+.start ul{counter-reset:start;gap:16px!important}
+.start li{counter-increment:start;aspect-ratio:1/1;display:flex!important;flex-direction:column;justify-content:space-between;align-items:flex-start;padding:28px!important;border-radius:26px!important;border:1px solid rgba(255,255,255,.7)!important;box-shadow:inset 0 1px rgba(255,255,255,.8),0 18px 40px rgba(184,58,71,.14)!important}
+.start li::before{content:counter(start,decimal-leading-zero)!important;position:absolute!important;inset:auto!important;top:26px!important;right:28px!important;z-index:1!important;width:auto!important;height:auto!important;background:none!important;padding:0!important;font:italic 400 22px/1 Newsreader,Georgia,serif;letter-spacing:.02em;color:currentColor;opacity:.55;transition:none!important}
+.start li .ico{width:48px;height:48px;margin:0!important;background:rgba(255,255,255,.7)}
+.start li h3{font-size:clamp(22px,2vw,28px)!important;line-height:1.15!important;letter-spacing:-.01em;text-wrap:balance;position:relative;z-index:1}
+.start li:nth-child(1){background:linear-gradient(160deg,#FFFFFF,#FFF1E2)!important;color:#1A1030}
+.start li:nth-child(1) .ico{background:#FDE1D3}
+.start li:nth-child(2){background:linear-gradient(160deg,#FFE9DD,#FBD0BB)!important;color:#1A1030}
+.start li:nth-child(3){background:linear-gradient(160deg,#FAC1A9,#F1A08A)!important;color:#1A1030}
+.start li:nth-child(4){background:linear-gradient(160deg,#C9465A,#B83A47)!important;color:#FFF7EE;border-color:rgba(255,255,255,.3)!important}
+.start li:nth-child(4) .ico{background:rgba(255,255,255,.16)}
+.start li:nth-child(4) svg{stroke:#FFF7EE}
+@media (max-width:1080px){.start li{aspect-ratio:auto;min-height:220px}}
+@media (max-width:560px){.start li{min-height:0;flex-direction:row!important;align-items:center;justify-content:flex-start;gap:18px;padding:22px 56px 22px 22px!important}
+.start li::before{top:50%!important;transform:translateY(-50%);right:22px!important;font-size:18px}
+.start li h3{font-size:22px!important}}
+
+/* ---- First time joining us: the three points fill the card, evenly spaced ---- */
+.pass{display:flex!important;flex-direction:column;padding:12px 30px!important}
+.pass ul{flex:1 1 auto;display:flex;flex-direction:column;margin:0!important}
+.pass li{flex:1 1 0;display:flex!important;align-items:center;gap:18px;margin:0!important;padding:20px 0;border-top:1px solid rgba(184,58,71,.14)}
+.pass li:first-child{border-top:0}
+.pass li br{display:none}
+.pass li span{width:44px!important;height:44px!important;margin:0!important}
+.pass li svg{width:20px!important;height:20px!important}
+.pass li>div{font-size:15.5px;line-height:1.5;color:#5C4A63}
+.pass b{display:block;margin-bottom:2px;font:400 24px/1.2 Newsreader,Georgia,serif!important;letter-spacing:-.01em;color:#1A1030}
+@media (max-width:860px){.pass{padding:6px 24px!important}.pass li{flex:none;padding:18px 0}.pass b{font-size:22px!important}}
 
 /* ---- layout controls applied (values live at the top of this file) ---- */
 .bar .in{max-width:var(--header-max)!important;padding-inline:var(--header-pad)!important}
-main .in,footer .in{max-width:var(--site-max)!important;padding-inline:var(--site-pad)!important}
+main .in{max-width:var(--site-max)!important;padding-inline:var(--site-pad)!important}
+footer .in{max-width:var(--site-max)!important;padding-inline:var(--footer-pad)!important}
 .kc-cc.kc-cc.kc-cc.kc-cc.kc-cc .kcx-tw{max-width:var(--site-max)!important;padding-left:var(--site-pad)!important;padding-right:var(--site-pad)!important}
 @media (min-width:861px){
 .hero .in>.pill{left:var(--site-pad)!important}
 .hero .in>.hero-intro{right:var(--site-pad)!important}
 /* the glass bar runs 20px past the content edge on each side, in the hero and when it sticks */
-.hero .facts{width:min(calc(var(--site-max) - 2 * var(--site-pad) + 40px),calc(100% - 2 * var(--site-pad) + 40px))!important}
-.facts-sticky{left:calc(max(var(--site-pad),calc((100% - var(--site-max)) / 2 + var(--site-pad))) - 20px)!important;right:calc(max(var(--site-pad),calc((100% - var(--site-max)) / 2 + var(--site-pad))) - 20px)!important}
+.hero .facts{width:min(calc(var(--site-max) - 2 * var(--bar-pad) + 40px),calc(100% - 2 * var(--bar-pad) + 40px))!important}
+.facts-sticky{left:calc(max(var(--bar-pad),calc((100% - var(--site-max)) / 2 + var(--bar-pad))) - 20px)!important;right:calc(max(var(--bar-pad),calc((100% - var(--site-max)) / 2 + var(--bar-pad))) - 20px)!important}
 }
