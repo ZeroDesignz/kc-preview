@@ -23,3 +23,7 @@ var upd=function(){tick=false;var h=hdr.offsetHeight;document.documentElement.st
 var req=function(){if(!tick){tick=true;requestAnimationFrame(upd)}};
 addEventListener('scroll',req,{passive:true});addEventListener('resize',req);upd();
 }catch(e){}})();
+
+/* closing background blend: measure the section above so --blend-amount means "this share of it" */
+(function(){try{var c=document.querySelector('.close');if(!c||!c.previousElementSibling)return;var p=c.previousElementSibling;
+var set=function(){c.style.setProperty('--above-h',p.offsetHeight+'px')};set();addEventListener('resize',set);addEventListener('load',set);}catch(e){}})();

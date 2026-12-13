@@ -2,6 +2,17 @@
    Base page styles first, then our updates in the order they were made. */
 
 /* ============================================================
+   CLOSING BACKGROUND BLEND: how the gold glitter rises into the section above
+   ("First time joining us?").
+   ============================================================ */
+:root{
+  --blend-amount:0.5;    /* how far up into the section above: 0 = stops at the line, 0.5 = halfway, 1 = all the way to its top */
+  --blend-softness:1;    /* how gradual the fade is: 1 = fades over the whole reach, 0.5 = sharper, fully gold halfway down the reach */
+  --above-h:622px;       /* height of the section above; the page's script measures it live, this is the fallback (desktop) */
+}
+@media (max-width:860px){:root{--above-h:960px}}  /* fallback for phones */
+
+/* ============================================================
    LAYOUT CONTROLS: change these numbers to adjust the side padding.
    The header toolbar, page content, glass bar and footer are set separately.
    ============================================================ */
@@ -739,27 +750,34 @@ details:not([open]):hover{box-shadow:inset 0 0 0 1px rgba(184,58,71,.3),inset 0 
 .pass b{display:block;margin-bottom:2px;font:400 24px/1.2 Newsreader,Georgia,serif!important;letter-spacing:-.01em;color:#1A1030}
 @media (max-width:860px){.pass{padding:6px 24px!important}.pass li{flex:none;padding:18px 0}.pass b{font-size:22px!important}}
 
-/* ---- closing section: animated gold glitter instead of the gold photo (after codepen.io/xschx/pen/RNbQgNG) ---- */
-.close{--clr:40;isolation:isolate;background:
-  radial-gradient(ellipse 90% 55% at 50% 108%,hsla(var(--clr),100%,99%,.85) 4%,hsla(var(--clr),90%,80%,.9) 18%,transparent 55%),
+/* ---- closing section: animated gold glitter (after codepen.io/xschx/pen/RNbQgNG), blended up into the section above ---- */
+.close{--clr:40;--blend-reach:calc(var(--above-h) * var(--blend-amount));position:relative;z-index:0;overflow:visible!important;background:none!important}
+.close::before{content:none!important}
+.close-bg{position:absolute;left:0;right:0;bottom:0;top:calc(-1 * var(--blend-reach));z-index:0;pointer-events:none;isolation:isolate;overflow:hidden;
+  -webkit-mask-image:linear-gradient(to bottom,transparent 0,#000 calc(var(--blend-reach) * var(--blend-softness)));
+          mask-image:linear-gradient(to bottom,transparent 0,#000 calc(var(--blend-reach) * var(--blend-softness)))}
+.close-bg::before{content:"";position:absolute;inset:0;background:
+  radial-gradient(ellipse 90% 40% at 50% 108%,hsla(var(--clr),100%,99%,.85) 4%,hsla(var(--clr),90%,80%,.9) 18%,transparent 55%),
   linear-gradient(90deg,hsla(var(--clr),80%,10%,.9) -10%,transparent 28%,transparent 72%,hsla(var(--clr),80%,10%,.9) 110%),
-  linear-gradient(0deg,hsl(var(--clr),100%,70%) 0%,hsl(var(--clr),100%,62%) 10%,hsl(var(--clr),75%,38%) 34%,hsl(var(--clr),45%,18%) 68%,hsl(var(--clr),35%,22%) 100%)!important}
-.close .invite{background:linear-gradient(180deg,rgba(255,250,240,.62),rgba(255,247,238,.42) 50%,rgba(255,247,238,.5))!important}
-.close::after{content:"";position:absolute;inset:0;z-index:0;pointer-events:none;
+  linear-gradient(0deg,hsl(var(--clr),100%,70%) 0%,hsl(var(--clr),100%,62%) 8%,hsl(var(--clr),75%,38%) 28%,hsl(var(--clr),45%,18%) 58%,hsl(var(--clr),35%,22%) 100%)}
+.close-bg::after{content:"";position:absolute;inset:0;
   background-image:url(images/glitter.png),url(images/glitter.png),linear-gradient(180deg,#000 0%,#fff 80%);
   background-size:300px 170px,280px 130px,200% 200%;background-blend-mode:multiply,multiply,overlay;
   background-position:0 0,0 0,50% 50%;background-repeat:repeat;
   mix-blend-mode:color-dodge;filter:brightness(2) contrast(1);opacity:.8;animation:kcGlitter 20s linear infinite}
 @keyframes kcGlitter{0%{background-position:0 340px,0 130px,50% 50%}100%{background-position:0 0,0 0,50% 50%}}
-.close::before{z-index:1!important}
-.close .in{z-index:2!important}
-@media (prefers-reduced-motion:reduce){.close::after{animation:none}}
+.close .invite{background:linear-gradient(180deg,rgba(255,250,240,.62),rgba(255,247,238,.42) 50%,rgba(255,247,238,.5))!important}
+.close .in{position:relative;z-index:2!important}
+section.first{position:relative;z-index:1}
+@media (prefers-reduced-motion:reduce){.close-bg::after{animation:none}}
 
-/* ---- closing heading: 2 lines on desktop, 3 on phones (Begin with / one honest / conversation.) ---- */
-.close .invite h2 .b1,.close .invite h2 .b2{white-space:nowrap}
-@media (max-width:560px){.close .invite{padding-left:28px!important;padding-right:28px!important}.close .invite h2{font-size:clamp(30px,9vw,38px)!important}
+/* ---- closing heading: 2 lines on desktop (Begin with one / honest conversation.),
+        3 on phones (Begin / with one / honest conversation.) ---- */
+.close .invite h2 .w1,.close .invite h2 .w2,.close .invite h2 .w3{white-space:nowrap}
+@media (max-width:560px){.close .invite{padding-left:28px!important;padding-right:28px!important}
+  .close .invite h2{font-size:min(38px,calc((100vw - 136px) / 8.6))!important}
   .close .invite h2 .dbr{display:none}
-  .close .invite h2 .b1,.close .invite h2 .b2,.close.close .invite h2 em{display:block!important}}
+  .close .invite h2 .w1,.close .invite h2 .w2,.close .invite h2 .w3{display:block}}
 
 /* ---- layout controls applied (values live at the top of this file) ---- */
 .bar .in{max-width:var(--header-max)!important;padding-inline:var(--header-pad)!important}
