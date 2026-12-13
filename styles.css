@@ -13,6 +13,16 @@
 @media (max-width:860px){:root{--above-h:960px}}  /* fallback for phones */
 
 /* ============================================================
+   CAROUSEL ("By taking part, you can start…")
+   Card words and icons: index.html. Colours, autoplay and card text: top of carousel.js.
+   ============================================================ */
+:root{
+  --carousel-height:clamp(460px,38vw,560px);   /* height of the carousel on desktop */
+  --carousel-height-mobile:460px;              /* height on phones (860px and below) */
+  --carousel-gap:10px;                         /* space between the heading and the carousel */
+}
+
+/* ============================================================
    LAYOUT CONTROLS: change these numbers to adjust the side padding.
    The header toolbar, page content, glass bar and footer are set separately.
    ============================================================ */
@@ -803,13 +813,13 @@ section.first{position:relative;z-index:1}
 /* ---- By taking part: 3D lens card carousel (after "3D Optical Lens Card Carousel" by Sumit, CodePen) ----
    The carousel draws itself only where WebGL works; everywhere else the four tiles above stay as they are. */
 .lens{display:none}
-.start.lens-on .lens{display:block;position:relative;height:clamp(460px,38vw,560px);margin-top:10px;cursor:grab;outline:none}
+.start.lens-on .lens{display:block;position:relative;height:var(--carousel-height);margin-top:var(--carousel-gap);cursor:grab;outline:none}
 .start.lens-on .lens:focus-visible{box-shadow:inset 0 0 0 3px rgba(184,58,71,.5)}
 .lens-canvas{display:block;width:100%;height:100%;touch-action:pan-y}
 .lens-live{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 /* the tiles stay in the page for screen readers and search, out of sight */
 .start.lens-on .in ul{position:absolute!important;width:1px!important;height:1px!important;overflow:hidden!important;clip:rect(0 0 0 0)!important;margin:0!important}
-@media (max-width:860px){.start.lens-on .lens{height:460px}}
+@media (max-width:860px){.start.lens-on .lens{height:var(--carousel-height-mobile)}}
 
 /* ---- layout controls applied (values live at the top of this file) ---- */
 .bar .in{max-width:var(--header-max)!important;padding-inline:var(--header-pad)!important}

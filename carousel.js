@@ -4,21 +4,60 @@
    The plain list in the HTML stays as the readable version; this draws the cards on top of it. */
 import * as THREE from "./vendor/three.module.min.js";
 
-/* ---------- The four cards: words from the page, colours from the site ---------- */
-const CARDS = [
-  { title: "Naming your truths", icon: "M4 5h16v11h-9l-4 3v-3H4zM8 9h8M8 12h5",
-    base: "#E59A36", blobs: [[.54,.14,.8,"246,199,68",.98],[.14,.86,.66,"232,144,106",.9],[.84,.78,.5,"255,247,238",.85],[.96,.96,.34,"201,70,90",.8],[.06,.06,.44,"244,168,138",.8]],
-    ink: "255,255,255", ringCore: "#F6C744", ringOuter: "#E8906A", ringOpacity: .5, haloA: "#F6C744", haloB: "#E8906A" },
-  { title: "Living authentically", icon: "M12 19s-7-4.4-7-9.2A3.8 3.8 0 0 1 12 8a3.8 3.8 0 0 1 7 1.8C19 14.6 12 19 12 19z",
-    base: "#B83A47", blobs: [[.12,.8,.8,"217,112,122",.9],[.86,.12,.62,"26,16,48",.85],[.5,.5,.44,"244,168,138",.55],[.08,.1,.46,"126,47,69",.75],[.9,.92,.4,"232,144,106",.6]],
-    ink: "255,247,238", ringCore: "#F4A88A", ringOuter: "#B83A47", ringOpacity: .62, haloA: "#C9465A", haloB: "#F4A88A" },
-  { title: "Interrupting old relationship patterns", icon: "M19 11a7 7 0 0 0-12.5-3.5L5 9M5 5v4h4M5 13a7 7 0 0 0 12.5 3.5L19 15M19 19v-4h-4",
-    base: "#E8906A", blobs: [[.5,.1,.76,"254,232,204",.9],[.1,.9,.62,"201,70,90",.8],[.55,.55,.46,"246,199,68",.5],[.92,.8,.5,"244,168,138",.75],[.95,.05,.36,"184,80,106",.55]],
-    ink: "255,255,255", ringCore: "#FAC1A9", ringOuter: "#E8906A", ringOpacity: .58, haloA: "#F4A88A", haloB: "#F6C744" },
-  { title: "Creating daily practices rooted in the change you want to see", icon: "M3 18h18M7 18a5 5 0 0 1 10 0M12 6v3M5 10l1.8 1.8M19 10l-1.8 1.8",
-    base: "#3A1830", blobs: [[.5,.62,.62,"184,58,71",.85],[.9,.9,.46,"246,199,68",.55],[.1,.1,.5,"26,16,48",.9],[.15,.75,.5,"126,47,69",.8],[.85,.15,.4,"184,80,106",.6]],
-    ink: "255,247,238", ringCore: "#B8506A", ringOuter: "#7E2F45", ringOpacity: .62, haloA: "#B8506A", haloB: "#F6C744" }
+/* =====================================================================
+   EDIT THE CAROUSEL HERE
+   ---------------------------------------------------------------------
+   WORDS AND ICONS: these come from the list in index.html, in the
+   "By taking part, you can start…" section. Change a card's <h3> text or
+   its icon there and the carousel picks it up. Add or remove a <li> to
+   change how many cards there are (add a colour set below for each one).
+   ===================================================================== */
+const SETTINGS = {
+  autoplay: true,              // true = the cards turn by themselves; false = only when someone drags or clicks
+  restartAfter: 5.5,           // seconds the autoplay waits after someone touches the carousel
+  topLine: ["By taking part,", "you can start…"],   // small text, top-left of every card
+  bottomLine: "Conscious Conversations",            // small text, bottom-left of every card
+  showCount: true,             // "01 / 04" in the top-right corner of each card
+  titleSize: 1,                // size of the big card words: 1 = normal, 1.1 = 10% bigger, 0.9 = smaller
+  sideCardSize: 0.79,          // how big the side cards are next to the front card (1 = same size)
+  turnSpeed: 1                 // autoplay speed: 1 = normal, 1.5 = faster, 0.7 = slower
+};
+
+/* COLOURS, one set per card, in the same order as the list in index.html.
+   Any colour can be a hex code ("#F6C744"). Leave a glow as "" to switch it off.
+   background      the card's main colour
+   glowTop … glowTopRight   soft patches of colour blended into the card, named by where they sit
+   text            colour of all the writing and the icon on the card
+   edgeGlowA / B   the two colours of the halo around the card's bent edges when it is at the side
+   lightInner / lightOuter / lightStrength   the soft glows above and below the carousel while this card is in front (strength 0 to 1) */
+const CARD_COLOURS = [
+  { background: "#E59A36", glowTop: "#F6C744", glowCenter: "", glowBottomLeft: "#E8906A", glowBottomRight: "#FFF7EE", glowTopLeft: "#F4A88A", glowTopRight: "",
+    text: "#FFFFFF", edgeGlowA: "#F6C744", edgeGlowB: "#E8906A", lightInner: "#F6C744", lightOuter: "#E8906A", lightStrength: 0.5 },
+  { background: "#B83A47", glowTop: "", glowCenter: "#F4A88A", glowBottomLeft: "#D9707A", glowBottomRight: "#E8906A", glowTopLeft: "#7E2F45", glowTopRight: "#1A1030",
+    text: "#FFF7EE", edgeGlowA: "#C9465A", edgeGlowB: "#F4A88A", lightInner: "#F4A88A", lightOuter: "#B83A47", lightStrength: 0.62 },
+  { background: "#E8906A", glowTop: "#FEE8CC", glowCenter: "#F6C744", glowBottomLeft: "#C9465A", glowBottomRight: "#F4A88A", glowTopLeft: "", glowTopRight: "#B8506A",
+    text: "#FFFFFF", edgeGlowA: "#F4A88A", edgeGlowB: "#F6C744", lightInner: "#FAC1A9", lightOuter: "#E8906A", lightStrength: 0.58 },
+  { background: "#3A1830", glowTop: "", glowCenter: "#B83A47", glowBottomLeft: "#7E2F45", glowBottomRight: "#F6C744", glowTopLeft: "#1A1030", glowTopRight: "#B8506A",
+    text: "#FFF7EE", edgeGlowA: "#B8506A", edgeGlowB: "#F6C744", lightInner: "#B8506A", lightOuter: "#7E2F45", lightStrength: 0.62 }
 ];
+/* The carousel's height is set at the top of styles.css (--carousel-height). */
+/* ===================================================================== */
+
+/* where each named glow sits on the card: x, y (0 to 1), size, strength */
+const GLOW_SPOTS = { glowTop: [.54, .14, .8, .95], glowCenter: [.5, .55, .46, .55], glowBottomLeft: [.12, .86, .66, .88],
+  glowBottomRight: [.88, .84, .5, .8], glowTopLeft: [.06, .08, .45, .8], glowTopRight: [.9, .1, .5, .8] };
+const rgbOf = hex => { const h = hex.replace("#", ""), f = h.length === 3 ? h.split("").map(c => c + c).join("") : h;
+  return [0, 2, 4].map(k => parseInt(f.slice(k, k + 2), 16)).join(","); };
+function readCards() {
+  const items = [...document.querySelectorAll(".start .in ul li")];
+  return items.map((li, i) => {
+    const c = CARD_COLOURS[i % CARD_COLOURS.length], h3 = li.querySelector("h3"), path = li.querySelector("svg path");
+    return { title: h3 ? h3.textContent.trim() : "", icon: path ? path.getAttribute("d") : "",
+      base: c.background, ink: rgbOf(c.text),
+      blobs: Object.keys(GLOW_SPOTS).filter(k => c[k]).map(k => [...GLOW_SPOTS[k].slice(0, 3), rgbOf(c[k]), GLOW_SPOTS[k][3]]),
+      ringCore: c.lightInner, ringOuter: c.lightOuter, ringOpacity: c.lightStrength, haloA: c.edgeGlowA, haloB: c.edgeGlowB };
+  });
+}
 
 /* ---------- Card faces, drawn on a canvas ---------- */
 const TEX_W = 768, TEX_H = 924;
@@ -42,11 +81,11 @@ function drawCard(canvas, card, i, n) {
   // top and bottom lines
   ctx.textBaseline = "alphabetic"; ctx.textAlign = "left"; ctx.fillStyle = ink(.9);
   ctx.font = `400 ${Math.round(w * .036)}px ${SANS}`;
-  ctx.fillText("By taking part,", padX, topY); ctx.fillText("you can start…", padX, topY + w * .0465);
+  SETTINGS.topLine.forEach((t, k) => ctx.fillText(t, padX, topY + k * w * .0465));
   ctx.textAlign = "right"; ctx.fillStyle = ink(.76); ctx.font = `400 ${Math.round(w * .025)}px ${SANS}`;
-  ctx.fillText(`${String(i + 1).padStart(2, "0")} / ${String(n).padStart(2, "0")}`, w - padX, topY);
+  if (SETTINGS.showCount) ctx.fillText(`${String(i + 1).padStart(2, "0")} / ${String(n).padStart(2, "0")}`, w - padX, topY);
   ctx.textAlign = "left"; ctx.fillStyle = ink(.88); ctx.font = `400 ${Math.round(w * .036)}px ${SANS}`;
-  ctx.fillText("Conscious Conversations", padX, bottomY);
+  ctx.fillText(SETTINGS.bottomLine, padX, bottomY);
   // centre: a ring of ticks around the card's icon
   const cx = w * .5, cy = h * .34, radius = w * .16, ticks = 54, tickLen = w * .03, tickT = w * .0085;
   ctx.save(); ctx.translate(cx, cy);
@@ -59,10 +98,10 @@ function drawCard(canvas, card, i, n) {
   }
   const s = w * .0068; ctx.scale(s, s); ctx.translate(-12, -12);
   ctx.strokeStyle = ink(.95); ctx.lineWidth = 1.5; ctx.lineCap = "round"; ctx.lineJoin = "round";
-  ctx.stroke(new Path2D(card.icon)); ctx.restore();
+  if (card.icon) ctx.stroke(new Path2D(card.icon)); ctx.restore();
   // the card's words, large
   ctx.textAlign = "center"; ctx.fillStyle = ink(.96);
-  let size = w * .088, lines;
+  let size = w * .088 * SETTINGS.titleSize, lines;
   do { ctx.font = `400 ${Math.round(size)}px ${SERIF}`; lines = wrap(ctx, card.title, w * .8); size *= .94; } while (lines.length > 3 && size > w * .05);
   const lh = size / .94 * 1.08, startY = h * .64 - (lines.length - 1) * lh / 2;
   lines.forEach((l, k) => ctx.fillText(l, cx, startY + k * lh));
@@ -116,7 +155,8 @@ function tween(from, to, dur, ease, onUpdate, onDone) {
 
 /* ---------- The carousel ---------- */
 function mount(container) {
-  const cards = CARDS, count = cards.length, calm = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const cards = readCards(), count = cards.length, calm = matchMedia("(prefers-reduced-motion: reduce)").matches, auto = SETTINGS.autoplay && !calm;
+  if (!count) return false;
   const CARD_W = 1.88, CARD_H = 2.26, ASPECT = CARD_W / CARD_H, PAD_X = .19, PAD_Y = .21;
   const PUX = PAD_X / (1 + 2 * PAD_X), PUY = PAD_Y / (1 + 2 * PAD_Y);
   const scene = new THREE.Scene(), camera = new THREE.PerspectiveCamera(38, 4 / 3, .1, 50); camera.position.set(0, 0, 5.88);
@@ -162,7 +202,7 @@ function mount(container) {
   /* weighted friction physics and the autoplay choreography */
   const FRICTION = 4.8, SPRING_K = 28, SPRING_D = 2 * Math.sqrt(SPRING_K);
   const st = { scroll: 0, dragTarget: 0, prev: 0, vel: 0, smoothVel: 0, physics: false, last: 0, dragging: false, startX: 0, startScroll: 0,
-    lastX: 0, lastT: 0, dragVel: 0, moved: false, hx: 0, hy: 0, shx: 0, shy: 0, paused: calm };
+    lastX: 0, lastT: 0, dragVel: 0, moved: false, hx: 0, hy: 0, shx: 0, shy: 0, paused: !auto };
   let motion = null, resumeTimer = null, choreoTimer = null, step = 0;
   const STEPS = [{ hold: 3200, delta: 1, dur: .95, ease: [.24, .92, .26, 1] }, { hold: 380, delta: 1, dur: 1, ease: [.24, .92, .26, 1] },
     { hold: 2150, delta: 2, dur: 1.62, ease: [.38, 0, .14, 1] }, { hold: 1850, delta: 2, dur: 1.64, ease: [.38, 0, .14, 1] }, { hold: 1650, delta: 2, dur: 1.88, ease: [.34, .02, .16, 1] }];
@@ -170,9 +210,10 @@ function mount(container) {
   const glideTo = (target, dur = .9, ease = [.22, .95, .24, 1], done) => { stopMotion(); st.physics = false;
     motion = tween(st.scroll, target, dur, ease, v => { st.scroll = v; }, () => { motion = null; done && done(); }); };
   const choreo = () => { if (st.paused) return; const s = STEPS[step++ % STEPS.length];
-    choreoTimer = setTimeout(() => { if (!st.paused) glideTo(Math.round(st.scroll) + s.delta, s.dur, s.ease, choreo); }, s.hold); };
+    const sp = Math.max(.2, SETTINGS.turnSpeed);
+    choreoTimer = setTimeout(() => { if (!st.paused) glideTo(Math.round(st.scroll) + s.delta, s.dur / sp, s.ease, choreo); }, s.hold / sp); };
   const pauseAuto = () => { st.paused = true; stopMotion(); if (resumeTimer) clearTimeout(resumeTimer);
-    if (!calm) resumeTimer = setTimeout(() => { st.paused = false; st.physics = false; choreo(); }, 5500); };
+    if (auto) resumeTimer = setTimeout(() => { st.paused = false; st.physics = false; choreo(); }, SETTINGS.restartAfter * 1000); };
 
   /* pointer, wheel and keyboard */
   const ray = new THREE.Raycaster(), pv = new THREE.Vector2();
@@ -228,7 +269,7 @@ function mount(container) {
       mesh.position.z = -.34 * Math.min(1, ap * ap) - Math.min(.18, Math.abs(cv) * .032);
       mesh.rotation.y = p * Math.PI + ((Math.sin(el * 1.1) * .04 * idle + st.shx * .075) * cf) - cv * .045;
       mesh.rotation.x = (Math.cos(el * .85) * .016 * idle - st.shy * .04) * cf; mesh.rotation.z = -cv * .014 * cf;
-      const sc = THREE.MathUtils.lerp(1, .79, THREE.MathUtils.smoothstep(ap, .15, .95)); mesh.scale.set(sc, sc, 1);
+      const sc = THREE.MathUtils.lerp(1, SETTINGS.sideCardSize, THREE.MathUtils.smoothstep(ap, .15, .95)); mesh.scale.set(sc, sc, 1);
       const op = 1 - THREE.MathUtils.smoothstep(ap, 1.24, 1.56); material.uniforms.uOpacity.value = op; material.uniforms.uTime.value = el;
       mesh.visible = op > .005; mesh.renderOrder = Math.round((2.5 - ap) * 100);
     });
@@ -236,7 +277,7 @@ function mount(container) {
   };
   new IntersectionObserver(es => { visible = es[es.length - 1].isIntersecting; if (visible && !raf) { prevT = performance.now(); raf = requestAnimationFrame(frame); } }, { rootMargin: "100px" }).observe(container);
   raf = requestAnimationFrame(frame);
-  if (!calm) choreo();
+  if (auto) choreo();
   return true;
 }
 
