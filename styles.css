@@ -779,6 +779,12 @@ section.first{position:relative;z-index:1}
   .close .invite h2 .dbr{display:none}
   .close .invite h2 .w1,.close .invite h2 .w2,.close .invite h2 .w3{display:block}}
 
+/* ---- black outline on "conversation." and the signature; stronger black glow on the signature ---- */
+.close .invite h2 em{-webkit-text-stroke:2px #0E0709;paint-order:stroke fill}
+.close .invite .sig{-webkit-text-stroke:1.5px #0E0709;paint-order:stroke fill;
+  text-shadow:0 0 12px rgba(14,7,9,.75),0 0 28px rgba(14,7,9,.5),0 1px 2px rgba(14,7,9,.6)!important}
+@media (max-width:560px){.close .invite h2 em{-webkit-text-stroke-width:1.5px}.close .invite .sig{-webkit-text-stroke-width:1.2px}}
+
 /* ---- layout controls applied (values live at the top of this file) ---- */
 .bar .in{max-width:var(--header-max)!important;padding-inline:var(--header-pad)!important}
 main .in{max-width:var(--site-max)!important;padding-inline:var(--site-pad)!important}
