@@ -739,6 +739,22 @@ details:not([open]):hover{box-shadow:inset 0 0 0 1px rgba(184,58,71,.3),inset 0 
 .pass b{display:block;margin-bottom:2px;font:400 24px/1.2 Newsreader,Georgia,serif!important;letter-spacing:-.01em;color:#1A1030}
 @media (max-width:860px){.pass{padding:6px 24px!important}.pass li{flex:none;padding:18px 0}.pass b{font-size:22px!important}}
 
+/* ---- closing section: animated gold glitter instead of the gold photo (after codepen.io/xschx/pen/RNbQgNG) ---- */
+.close{--clr:40;isolation:isolate;background:
+  radial-gradient(ellipse 90% 55% at 50% 108%,hsla(var(--clr),100%,99%,.85) 4%,hsla(var(--clr),90%,80%,.9) 18%,transparent 55%),
+  linear-gradient(90deg,hsla(var(--clr),80%,10%,.9) -10%,transparent 28%,transparent 72%,hsla(var(--clr),80%,10%,.9) 110%),
+  linear-gradient(0deg,hsl(var(--clr),100%,70%) 0%,hsl(var(--clr),100%,62%) 10%,hsl(var(--clr),75%,38%) 34%,hsl(var(--clr),45%,18%) 68%,hsl(var(--clr),35%,22%) 100%)!important}
+.close .invite{background:linear-gradient(180deg,rgba(255,250,240,.62),rgba(255,247,238,.42) 50%,rgba(255,247,238,.5))!important}
+.close::after{content:"";position:absolute;inset:0;z-index:0;pointer-events:none;
+  background-image:url(images/glitter.png),url(images/glitter.png),linear-gradient(180deg,#000 0%,#fff 80%);
+  background-size:300px 170px,280px 130px,200% 200%;background-blend-mode:multiply,multiply,overlay;
+  background-position:0 0,0 0,50% 50%;background-repeat:repeat;
+  mix-blend-mode:color-dodge;filter:brightness(2) contrast(1);opacity:.8;animation:kcGlitter 20s linear infinite}
+@keyframes kcGlitter{0%{background-position:0 340px,0 130px,50% 50%}100%{background-position:0 0,0 0,50% 50%}}
+.close::before{z-index:1!important}
+.close .in{z-index:2!important}
+@media (prefers-reduced-motion:reduce){.close::after{animation:none}}
+
 /* ---- layout controls applied (values live at the top of this file) ---- */
 .bar .in{max-width:var(--header-max)!important;padding-inline:var(--header-pad)!important}
 main .in{max-width:var(--site-max)!important;padding-inline:var(--site-pad)!important}
