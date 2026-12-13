@@ -680,6 +680,14 @@ details:not([open]):hover{box-shadow:inset 0 0 0 1px rgba(184,58,71,.3),inset 0 
 .kc-cc.kc-cc.kc-cc.kc-cc.kc-cc .kcx-tw-side h4{color:#FEE8CC!important}
 .kc-cc.kc-cc.kc-cc.kc-cc.kc-cc .kcx-tw-side+.kcx-tw-side{border-left-color:rgba(255,255,255,.3)!important}
 
+/* ---- topic questions: every question card the same height ---- */
+/* Each list fills its column and splits it into equal rows, so all eight cards match on desktop */
+.kc-cc.kc-cc.kc-cc.kc-cc.kc-cc .kcx-tw-cols{align-items:stretch}
+.kc-cc.kc-cc.kc-cc.kc-cc.kc-cc .kcx-tw-side{display:flex!important;flex-direction:column}
+.kc-cc.kc-cc.kc-cc.kc-cc.kc-cc .kcx-tw-q{flex:1 1 auto;display:flex;flex-direction:column}
+.kc-cc.kc-cc.kc-cc.kc-cc.kc-cc .kcx-tw-q :is(ol,ul){display:grid!important;grid-auto-rows:1fr;gap:12px;flex:1 1 auto}
+.kc-cc.kc-cc.kc-cc.kc-cc.kc-cc .kcx-tw-q li{height:100%}
+
 /* ---- layout controls applied (values live at the top of this file) ---- */
 .bar .in{max-width:var(--header-max)!important;padding-inline:var(--header-pad)!important}
 main .in,footer .in{max-width:var(--site-max)!important;padding-inline:var(--site-pad)!important}
