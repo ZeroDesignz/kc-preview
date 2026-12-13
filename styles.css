@@ -6,7 +6,7 @@
    ("First time joining us?").
    ============================================================ */
 :root{
-  --blend-amount:0.5;    /* how far up into the section above: 0 = stops at the line, 0.5 = halfway, 1 = all the way to its top */
+  --blend-amount:0.75;   /* how far up into the section above: 0 = stops at the line, 0.5 = halfway, 1 = all the way to its top */
   --blend-softness:1;    /* how gradual the fade is: 1 = fades over the whole reach, 0.5 = sharper, fully gold halfway down the reach */
   --above-h:622px;       /* height of the section above; the page's script measures it live, this is the fallback (desktop) */
 }
