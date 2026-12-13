@@ -757,9 +757,9 @@ details:not([open]):hover{box-shadow:inset 0 0 0 1px rgba(184,58,71,.3),inset 0 
   -webkit-mask-image:linear-gradient(to bottom,transparent 0,#000 calc(var(--blend-reach) * var(--blend-softness)));
           mask-image:linear-gradient(to bottom,transparent 0,#000 calc(var(--blend-reach) * var(--blend-softness)))}
 .close-bg::before{content:"";position:absolute;inset:0;background:
-  radial-gradient(ellipse 90% 40% at 50% 108%,hsla(var(--clr),100%,99%,.85) 4%,hsla(var(--clr),90%,80%,.9) 18%,transparent 55%),
+  radial-gradient(ellipse 90% 40% at 50% 108%,hsla(43,100%,54%,.6) 4%,hsla(41,95%,48%,.5) 22%,transparent 58%),
   linear-gradient(90deg,hsla(var(--clr),80%,10%,.9) -10%,transparent 28%,transparent 72%,hsla(var(--clr),80%,10%,.9) 110%),
-  linear-gradient(0deg,hsl(var(--clr),100%,70%) 0%,hsl(var(--clr),100%,62%) 8%,hsl(var(--clr),75%,38%) 28%,hsl(var(--clr),45%,18%) 58%,hsl(var(--clr),35%,22%) 100%)}
+  linear-gradient(0deg,hsl(41,95%,45%) 0%,hsl(40,92%,43%) 8%,hsl(var(--clr),75%,38%) 28%,hsl(var(--clr),45%,18%) 58%,hsl(var(--clr),35%,22%) 100%)}
 .close-bg::after{content:"";position:absolute;inset:0;
   background-image:url(images/glitter.png),url(images/glitter.png),linear-gradient(180deg,#000 0%,#fff 80%);
   background-size:300px 170px,280px 130px,200% 200%;background-blend-mode:multiply,multiply,overlay;
