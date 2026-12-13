@@ -755,9 +755,11 @@ details:not([open]):hover{box-shadow:inset 0 0 0 1px rgba(184,58,71,.3),inset 0 
 .close .in{z-index:2!important}
 @media (prefers-reduced-motion:reduce){.close::after{animation:none}}
 
-/* ---- closing heading: "Begin with one" stays on one line ---- */
-.close .invite h2 .nw{white-space:nowrap}
-@media (max-width:560px){.close .invite{padding-left:28px!important;padding-right:28px!important}.close .invite h2{font-size:clamp(30px,9vw,38px)!important}}
+/* ---- closing heading: 2 lines on desktop, 3 on phones (Begin with / one honest / conversation.) ---- */
+.close .invite h2 .b1,.close .invite h2 .b2{white-space:nowrap}
+@media (max-width:560px){.close .invite{padding-left:28px!important;padding-right:28px!important}.close .invite h2{font-size:clamp(30px,9vw,38px)!important}
+  .close .invite h2 .dbr{display:none}
+  .close .invite h2 .b1,.close .invite h2 .b2,.close.close .invite h2 em{display:block!important}}
 
 /* ---- layout controls applied (values live at the top of this file) ---- */
 .bar .in{max-width:var(--header-max)!important;padding-inline:var(--header-pad)!important}
