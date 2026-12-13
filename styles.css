@@ -771,21 +771,19 @@ details:not([open]):hover{box-shadow:inset 0 0 0 1px rgba(184,58,71,.3),inset 0 
 section.first{position:relative;z-index:1}
 @media (prefers-reduced-motion:reduce){.close-bg::after{animation:none}}
 
-/* ---- closing heading: 3 lines everywhere (Begin / with one / honest conversation.) ---- */
+/* ---- closing heading: 3 lines everywhere (Begin / with one honest / conversation.) ---- */
 .close .invite h2 .w1,.close .invite h2 .w2,.close .invite h2 .w3{white-space:nowrap;display:block}
 .close .invite h2 .dbr{display:none}
 .close .invite h2#begin{margin-bottom:40px!important}
 @media (max-width:560px){.close .invite{padding-left:28px!important;padding-right:28px!important}
-  .close .invite h2{font-size:min(38px,calc((100vw - 136px) / 8.6))!important}
+  .close .invite h2{font-size:min(38px,calc((100vw - 136px) / 7.4))!important}
   .close .invite h2 .dbr{display:none}
 .close .invite h2#begin{margin-bottom:40px!important}
   .close .invite h2 .w1,.close .invite h2 .w2,.close .invite h2 .w3{display:block}}
 
-/* ---- black outline on "conversation."; strong black glow (no outline) on the signature ---- */
-.close .invite h2 em{-webkit-text-stroke:2px #0E0709;paint-order:stroke fill}
+/* ---- strong black glow on the signature ---- */
 .close .invite .sig{-webkit-text-stroke:0;
   text-shadow:0 0 6px rgba(14,7,9,.85),0 0 14px rgba(14,7,9,.8),0 0 30px rgba(14,7,9,.6),0 1px 2px rgba(14,7,9,.7)!important}
-@media (max-width:560px){.close .invite h2 em{-webkit-text-stroke-width:1.5px}}
 
 /* ---- signature written over the co-founders line: name line sits tucked under it, behind ---- */
 .close .invite .sig{position:relative;z-index:1;margin-bottom:-.34em!important}
