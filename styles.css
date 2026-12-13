@@ -783,7 +783,7 @@ section.first{position:relative;z-index:1}
 
 /* ---- strong black glow on the signature ---- */
 .close .invite .sig{-webkit-text-stroke:0;
-  text-shadow:0 0 6px rgba(14,7,9,.85),0 0 14px rgba(14,7,9,.8),0 0 30px rgba(14,7,9,.6),0 1px 2px rgba(14,7,9,.7)!important}
+  text-shadow:0 0 8px rgba(14,7,9,.6),0 0 18px rgba(14,7,9,.5),0 0 34px rgba(14,7,9,.35),0 1px 2px rgba(14,7,9,.5)!important}
 
 /* ---- signature written over the co-founders line: name line sits tucked under it, behind ---- */
 .close .invite .sig{position:relative;z-index:1;margin-bottom:-.34em!important}
