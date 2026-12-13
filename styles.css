@@ -794,6 +794,12 @@ section.first{position:relative;z-index:1}
 /* "conversation." set a little larger, so it runs slightly longer than "with one honest" at any size */
 .close .invite h2 .w3 em{font-size:1.28em;line-height:1.02}
 
+/* ---- closing card: clearer glass, no white edge ---- */
+.close .invite{border:0!important;outline:0;
+  background:linear-gradient(180deg,rgba(255,250,240,.30),rgba(255,247,238,.16) 50%,rgba(255,247,238,.22))!important;
+  -webkit-backdrop-filter:blur(18px) saturate(1.5)!important;backdrop-filter:blur(18px) saturate(1.5)!important;
+  box-shadow:0 30px 70px rgba(26,16,48,.22)!important}
+
 /* ---- layout controls applied (values live at the top of this file) ---- */
 .bar .in{max-width:var(--header-max)!important;padding-inline:var(--header-pad)!important}
 main .in{max-width:var(--site-max)!important;padding-inline:var(--site-pad)!important}
