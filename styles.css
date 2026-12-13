@@ -771,7 +771,7 @@ details:not([open]):hover{box-shadow:inset 0 0 0 1px rgba(184,58,71,.3),inset 0 
 section.first{position:relative;z-index:1}
 @media (prefers-reduced-motion:reduce){.close-bg::after{animation:none}}
 
-/* ---- closing heading: 3 lines everywhere (Begin / with one honest / conversation.) ---- */
+/* ---- closing heading: 3 lines everywhere (Begin with / one honest / conversation.) ---- */
 .close .invite h2 .w1,.close .invite h2 .w2,.close .invite h2 .w3{white-space:nowrap;display:block}
 .close .invite h2 .dbr{display:none}
 .close .invite h2#begin{margin-bottom:40px!important}
