@@ -6,8 +6,8 @@
    ("First time joining us?").
    ============================================================ */
 :root{
-  --blend-amount:1;      /* how far up into the section above: 0 = stops at the line, 0.5 = halfway, 1 = all the way to its top */
-  --blend-softness:0.15;   /* how gradual the fade is: 1 = fades over the whole reach, 0.5 = sharper, fully gold halfway down the reach */
+  --blend-amount:0.5;    /* how far up into the section above: 0 = stops at the line, 0.5 = halfway, 1 = all the way to its top */
+  --blend-softness:1;    /* how gradual the fade is: 1 = fades over the whole reach, 0.5 = sharper, fully gold halfway down the reach */
   --above-h:622px;       /* height of the section above; the page's script measures it live, this is the fallback (desktop) */
 }
 @media (max-width:860px){:root{--above-h:960px}}  /* fallback for phones */
@@ -778,13 +778,6 @@ section.first{position:relative;z-index:1}
   .close .invite h2{font-size:min(38px,calc((100vw - 136px) / 8.6))!important}
   .close .invite h2 .dbr{display:none}
   .close .invite h2 .w1,.close .invite h2 .w2,.close .invite h2 .w3{display:block}}
-
-/* ---- "First time joining us?" now sits on the gold glitter: light heading, same frosted glass as the closing card ---- */
-section.first h2#first-time{color:#FFF7EE!important;text-shadow:0 1px 18px rgba(14,7,9,.35)}
-section.first h2#first-time em{color:#F6C744!important;text-shadow:0 0 10px rgba(14,7,9,.45),0 0 24px rgba(14,7,9,.3)}
-section.first .pass,section.first details{background:linear-gradient(180deg,rgba(255,250,240,.72),rgba(255,247,238,.55) 50%,rgba(255,247,238,.62))!important;
-  -webkit-backdrop-filter:blur(24px) saturate(1.6)!important;backdrop-filter:blur(24px) saturate(1.6)!important;border-color:rgba(255,255,255,.6)!important}
-section.first details[open]{border-color:rgba(255,255,255,.75)!important}
 
 /* ---- layout controls applied (values live at the top of this file) ---- */
 .bar .in{max-width:var(--header-max)!important;padding-inline:var(--header-pad)!important}
