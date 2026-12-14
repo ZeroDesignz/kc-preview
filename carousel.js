@@ -18,12 +18,12 @@ if (!THREE) return;
 const SETTINGS = {
   autoplay: true,              // true = the cards turn by themselves; false = only when someone drags or clicks
   restartAfter: 5.5,           // seconds the autoplay waits after someone touches the carousel
-  topLine: ["By taking part,", "you can start…"],   // small text, top-left of every card
-  bottomLine: "Conscious Conversations",            // small text, bottom-left of every card
+  topLine: [""],   // small text, top-left of every card
+  // bottomLine: "Conscious Conversations",            // small text, bottom-left of every card
   showCount: true,             // "01 / 04" in the top-right corner of each card
   titleSize: 1,                // size of the big card words: 1 = normal, 1.1 = 10% bigger, 0.9 = smaller
   cardHeight: 1,               // height of every card: 1 = normal, 1.15 = 15% taller, 0.9 = shorter (the width stays the same)
-  sideCardSize: 0.79,          // how big the side cards are next to the front card (1 = same size)
+  sideCardSize: 1,          // how big the side cards are next to the front card (1 = same size)
   turnSpeed: 1                 // autoplay speed: 1 = normal, 1.5 = faster, 0.7 = slower
 };
 
@@ -85,11 +85,11 @@ function drawCard(canvas, card, i, n) {
   // top and bottom lines
   ctx.textBaseline = "alphabetic"; ctx.textAlign = "left"; ctx.fillStyle = ink(.9);
   ctx.font = `400 ${Math.round(w * .036)}px ${SANS}`;
-  SETTINGS.topLine.forEach((t, k) => ctx.fillText(t, padX, topY + k * w * .0465));
+  (SETTINGS.topLine || []).forEach((t, k) => ctx.fillText(t, padX, topY + k * w * .0465));
   ctx.textAlign = "right"; ctx.fillStyle = ink(.76); ctx.font = `400 ${Math.round(w * .025)}px ${SANS}`;
   if (SETTINGS.showCount) ctx.fillText(`${String(i + 1).padStart(2, "0")} / ${String(n).padStart(2, "0")}`, w - padX, topY);
   ctx.textAlign = "left"; ctx.fillStyle = ink(.88); ctx.font = `400 ${Math.round(w * .036)}px ${SANS}`;
-  ctx.fillText(SETTINGS.bottomLine, padX, bottomY);
+  if (SETTINGS.bottomLine) ctx.fillText(SETTINGS.bottomLine, padX, bottomY);
   // centre: a ring of ticks around the card's icon
   const cx = w * .5, cy = h * .34, radius = w * .16, ticks = 54, tickLen = w * .03, tickT = w * .0085;
   ctx.save(); ctx.translate(cx, cy);
