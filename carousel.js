@@ -21,6 +21,7 @@ const SETTINGS = {
   topLine: [""],   // small text, top-left of every card
   // bottomLine: "Conscious Conversations",            // small text, bottom-left of every card
   showCount: true,             // "01 / 04" in the top-right corner of each card
+  iconStrength: 0.18,          // how see-through the big background icon is: 0 = invisible, 0.18 = soft, 0.4 = strong
   titleSize: 1,                // size of the big card words: 1 = normal, 1.1 = 10% bigger, 0.9 = smaller
   cardWidth: 1,                // width of every card: 1 = normal, 1.2 = 20% wider, 0.9 = narrower (the height stays the same)
   cardHeight: 1.5,               // height of every card: 1 = normal, 1.15 = 15% taller, 0.9 = shorter (the width stays the same)
@@ -37,14 +38,18 @@ const SETTINGS = {
    edgeGlowA / B   the two colours of the halo around the card's bent edges when it is at the side
    lightInner / lightOuter / lightStrength   the soft glows above and below the carousel while this card is in front (strength 0 to 1) */
 const CARD_COLOURS = [
-  { background: "#E59A36", glowTop: "#F6C744", glowCenter: "", glowBottomLeft: "#E8906A", glowBottomRight: "#FFF7EE", glowTopLeft: "#F4A88A", glowTopRight: "",
-    text: "#FFFFFF", edgeGlowA: "#F6C744", edgeGlowB: "#E8906A", lightInner: "#F6C744", lightOuter: "#E8906A", lightStrength: 0.5 },
-  { background: "#B83A47", glowTop: "", glowCenter: "#F4A88A", glowBottomLeft: "#D9707A", glowBottomRight: "#E8906A", glowTopLeft: "#7E2F45", glowTopRight: "#1A1030",
-    text: "#FFF7EE", edgeGlowA: "#C9465A", edgeGlowB: "#F4A88A", lightInner: "#F4A88A", lightOuter: "#B83A47", lightStrength: 0.62 },
-  { background: "#E8906A", glowTop: "#FEE8CC", glowCenter: "#F6C744", glowBottomLeft: "#C9465A", glowBottomRight: "#F4A88A", glowTopLeft: "", glowTopRight: "#B8506A",
-    text: "#FFFFFF", edgeGlowA: "#F4A88A", edgeGlowB: "#F6C744", lightInner: "#FAC1A9", lightOuter: "#E8906A", lightStrength: 0.58 },
-  { background: "#3A1830", glowTop: "", glowCenter: "#B83A47", glowBottomLeft: "#7E2F45", glowBottomRight: "#F6C744", glowTopLeft: "#1A1030", glowTopRight: "#B8506A",
-    text: "#FFF7EE", edgeGlowA: "#B8506A", edgeGlowB: "#F6C744", lightInner: "#B8506A", lightOuter: "#7E2F45", lightStrength: 0.62 }
+  // 1: cream, like the page background
+  { background: "#FFF1E2", glowTop: "#FFFFFF", glowCenter: "", glowBottomLeft: "#FEE8CC", glowBottomRight: "#FDE1D3", glowTopLeft: "", glowTopRight: "#F6C744",
+    text: "#1A1030", edgeGlowA: "#F6C744", edgeGlowB: "#F4A88A", lightInner: "#F6C744", lightOuter: "#F4A88A", lightStrength: 0.5 },
+  // 2: peach
+  { background: "#FBD0BB", glowTop: "#FFE9DD", glowCenter: "", glowBottomLeft: "#F4A88A", glowBottomRight: "#FAC1A9", glowTopLeft: "", glowTopRight: "#FEE8CC",
+    text: "#1A1030", edgeGlowA: "#F4A88A", edgeGlowB: "#E8906A", lightInner: "#FAC1A9", lightOuter: "#F4A88A", lightStrength: 0.55 },
+  // 3: coral
+  { background: "#F1A08A", glowTop: "#FAC1A9", glowCenter: "", glowBottomLeft: "#E8906A", glowBottomRight: "#D9707A", glowTopLeft: "", glowTopRight: "#F6C744",
+    text: "#1A1030", edgeGlowA: "#E8906A", edgeGlowB: "#B83A47", lightInner: "#F4A88A", lightOuter: "#D9707A", lightStrength: 0.58 },
+  // 4: the site's rose
+  { background: "#B83A47", glowTop: "#C9465A", glowCenter: "", glowBottomLeft: "#7E2F45", glowBottomRight: "#E8906A", glowTopLeft: "", glowTopRight: "#D9707A",
+    text: "#FFF7EE", edgeGlowA: "#B83A47", edgeGlowB: "#F6C744", lightInner: "#D9707A", lightOuter: "#B83A47", lightStrength: 0.62 }
 ];
 /* The carousel's height is set at the top of styles.css (--carousel-height). */
 /* ===================================================================== */
@@ -79,38 +84,35 @@ function wrap(ctx, text, maxW) {
   if (line) lines.push(line); return lines;
 }
 function drawCard(canvas, card, i, n) {
-  const ctx = canvas.getContext("2d"), w = TEX_W, h = TEX_H, padX = w * .082, topY = h * .112, bottomY = h * .916;
+  // Layout: the icon very large in the background, the number top-left and the card's words bottom-left on top of it.
+  const ctx = canvas.getContext("2d"), w = TEX_W, h = TEX_H, pad = w * .09;
   ctx.clearRect(0, 0, w, h);
   ctx.fillStyle = card.base; ctx.fillRect(0, 0, w, h);
   for (const [x, y, r, rgb, a] of card.blobs) blob(ctx, w * x, h * y, w * r, rgb, a);
   const ink = a => `rgba(${card.ink},${a})`;
-  // top and bottom lines
-  ctx.textBaseline = "alphabetic"; ctx.textAlign = "left"; ctx.fillStyle = ink(.9);
-  ctx.font = `400 ${Math.round(w * .036)}px ${SANS}`;
-  (SETTINGS.topLine || []).forEach((t, k) => ctx.fillText(t, padX, topY + k * w * .0465));
-  ctx.textAlign = "right"; ctx.fillStyle = ink(.76); ctx.font = `400 ${Math.round(w * .025)}px ${SANS}`;
-  if (SETTINGS.showCount) ctx.fillText(`${String(i + 1).padStart(2, "0")} / ${String(n).padStart(2, "0")}`, w - padX, topY);
-  ctx.textAlign = "left"; ctx.fillStyle = ink(.88); ctx.font = `400 ${Math.round(w * .036)}px ${SANS}`;
-  if (SETTINGS.bottomLine) ctx.fillText(SETTINGS.bottomLine, padX, bottomY);
-  // centre: a ring of ticks around the card's icon
-  const cx = w * .5, cy = h * .34, radius = w * .16, ticks = 54, tickLen = w * .03, tickT = w * .0085;
-  ctx.save(); ctx.translate(cx, cy);
-  for (let k = 0; k < ticks; k++) {
-    const ang = -Math.PI + k / ticks * Math.PI * 2, top = Math.sin(-ang);
-    const a = top > -.1 ? .44 + .42 * Math.max(0, (top + .1) / 1.1) : .13 + .09 * Math.max(0, top + 1);
-    ctx.save(); ctx.rotate(ang); ctx.fillStyle = ink(a.toFixed(3)); ctx.beginPath();
-    ctx.roundRect ? ctx.roundRect(radius - tickLen / 2, -tickT / 2, tickLen, tickT, tickT / 2) : ctx.rect(radius - tickLen / 2, -tickT / 2, tickLen, tickT);
-    ctx.fill(); ctx.restore();
-  }
-  const s = w * .0068; ctx.scale(s, s); ctx.translate(-12, -12);
-  ctx.strokeStyle = ink(.95); ctx.lineWidth = 1.5; ctx.lineCap = "round"; ctx.lineJoin = "round";
-  if (card.icon) ctx.stroke(new Path2D(card.icon)); ctx.restore();
-  // the card's words, large
-  ctx.textAlign = "center"; ctx.fillStyle = ink(.96);
-  let size = w * .088 * SETTINGS.titleSize, lines;
-  do { ctx.font = `400 ${Math.round(size)}px ${SERIF}`; lines = wrap(ctx, card.title, w * .8); size *= .94; } while (lines.length > 3 && size > w * .05);
-  const lh = size / .94 * 1.08, startY = h * .64 - (lines.length - 1) * lh / 2;
-  lines.forEach((l, k) => ctx.fillText(l, cx, startY + k * lh));
+  ctx.textBaseline = "alphabetic"; ctx.textAlign = "left";
+  // the card's icon, very large, behind everything else (the back layer)
+  if (card.icon) { const big = Math.min(w, h) * 1.05, s = big / 24; ctx.save(); ctx.translate(w * .58, h * .46); ctx.scale(s, s); ctx.translate(-12, -12);
+    ctx.globalAlpha = SETTINGS.iconStrength; ctx.strokeStyle = ink(1); ctx.lineWidth = 1.15; ctx.lineCap = "round"; ctx.lineJoin = "round";
+    ctx.stroke(new Path2D(card.icon)); ctx.restore(); }
+  // number (front layer, drawn on top of the icon)
+  if (SETTINGS.showCount) { const ns = w * .17; ctx.fillStyle = ink(.92); ctx.font = `300 ${Math.round(ns)}px ${SERIF}`;
+    ctx.fillText(String(i + 1).padStart(2, "0"), pad - ns * .04, pad + ns * .74); }
+  // small lines (optional)
+  const small = `400 ${Math.round(w * .034)}px ${SANS}`, bottom = h - pad;
+  let base = bottom;
+  if (SETTINGS.bottomLine) { ctx.font = small; ctx.fillStyle = ink(.82); ctx.fillText(SETTINGS.bottomLine, pad, bottom); base = bottom - w * .085; }
+  // the card's words
+  let size = w * .135 * (SETTINGS.titleSize || 1), lines;
+  do { ctx.font = `400 ${Math.round(size)}px ${SERIF}`; lines = wrap(ctx, card.title, w - pad * 2); size *= .95; } while (lines.length > 4 && size > w * .06);
+  size /= .95; const lh = size * 1.06;
+  ctx.fillStyle = ink(.97);
+  lines.forEach((l, k) => ctx.fillText(l, pad, base - (lines.length - 1 - k) * lh));
+  const top = (SETTINGS.topLine || []).filter(Boolean);
+  if (top.length) { ctx.font = small; ctx.fillStyle = ink(.82);
+    const ty = base - (lines.length - 1) * lh - size - w * .03; top.forEach((t, k) => ctx.fillText(t, pad, ty - (top.length - 1 - k) * w * .046)); }
+  // a thin rule under the number
+  ctx.fillStyle = ink(.28); ctx.fillRect(pad, pad + w * .2, w * .12, Math.max(2, w * .003));
 }
 
 /* ---------- Shaders (the lens warp, the halo, and the glows at the top and bottom) ---------- */
@@ -194,7 +196,7 @@ function mount(container) {
   const resize = () => {
     const width = container.clientWidth || innerWidth, height = container.clientHeight || 560, aspect = width / Math.max(1, height);
     renderer.setSize(width, height, false); camera.aspect = aspect;
-    const camZ = aspect < 1.15 ? 5.88 / Math.max(.58, aspect / 1.15) : 5.88; camera.position.z = camZ; camera.updateProjectionMatrix();
+    const fit = Math.max(1, CARD_H / 2.26 * .8), camZ = (aspect < 1.15 ? 5.88 / Math.max(.58, aspect / 1.15) : 5.88) * fit; camera.position.z = camZ; camera.updateProjectionMatrix();
     const vh = 2 * camZ * Math.tan(THREE.MathUtils.degToRad(camera.fov / 2)), halfW = vh * aspect / 2;
     spacingX = THREE.MathUtils.clamp(halfW * .84, 2.02, 2.86);
     const ws = Math.max(1.22, spacingX - .88), we = Math.max(ws + 1.25, halfW + .42);
@@ -219,7 +221,7 @@ function mount(container) {
     const sp = Math.max(.2, SETTINGS.turnSpeed);
     choreoTimer = setTimeout(() => { if (!st.paused) glideTo(Math.round(st.scroll) + s.delta, s.dur / sp, s.ease, choreo); }, s.hold / sp); };
   const pauseAuto = () => { st.paused = true; stopMotion(); if (resumeTimer) clearTimeout(resumeTimer);
-    if (auto) resumeTimer = setTimeout(() => { st.paused = false; st.physics = false; choreo(); }, SETTINGS.restartAfter * 1000); };
+    if (auto) resumeTimer = setTimeout(() => { if (held) return; st.paused = false; st.physics = false; choreo(); }, SETTINGS.restartAfter * 1000); };
 
   /* pointer, wheel and keyboard */
   const ray = new THREE.Raycaster(), pv = new THREE.Vector2();
@@ -249,6 +251,29 @@ function mount(container) {
 
   /* render loop, paused while the section is off screen */
   const live = container.querySelector(".lens-live");
+  /* controls under the cards: previous, one dot per card, next, pause */
+  const chev = d => `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="${d}"/></svg>`;
+  const bar = document.createElement("div"); bar.className = "lens-controls";
+  bar.innerHTML = `<button type="button" class="lens-btn" data-go="-1" aria-label="Previous card">${chev("M15 5l-7 7 7 7")}</button>`
+    + `<div class="lens-dots">${cards.map((c, k) => `<button type="button" class="lens-dot" data-to="${k}" aria-label="Card ${k + 1}: ${c.title}"><span></span></button>`).join("")}</div>`
+    + `<button type="button" class="lens-btn" data-go="1" aria-label="Next card">${chev("M9 5l7 7-7 7")}</button>`
+    + (auto ? `<button type="button" class="lens-btn lens-pause" aria-pressed="false" aria-label="Pause the cards">${chev("M9 6v12M15 6v12")}</button>` : "");
+  container.appendChild(bar);
+  const dots = [...bar.querySelectorAll(".lens-dot")], pauseBtn = bar.querySelector(".lens-pause");
+  let held = false; // the visitor pressed pause
+  const pause = () => { if (held) { st.paused = true; stopMotion(); if (resumeTimer) clearTimeout(resumeTimer); } else pauseAuto(); };
+  bar.addEventListener("pointerdown", e => e.stopPropagation());
+  bar.addEventListener("click", e => {
+    const b = e.target.closest("button"); if (!b) return;
+    if (b === pauseBtn) { held = !held; b.setAttribute("aria-pressed", held); b.setAttribute("aria-label", held ? "Play the cards" : "Pause the cards");
+      b.innerHTML = held ? chev("M8 5l11 7-11 7z") : chev("M9 6v12M15 6v12");
+      if (held) { st.paused = true; stopMotion(); if (resumeTimer) clearTimeout(resumeTimer); } else { st.paused = false; choreo(); } return; }
+    pause();
+    if (b.dataset.go) glideTo(Math.round(st.scroll) + +b.dataset.go, .88, [.22, .94, .24, 1]);
+    else if (b.dataset.to) { const p = phase(+b.dataset.to, st.scroll); glideTo(Math.round(st.scroll + p), .92, [.22, .94, .24, 1]); }
+  });
+  const markDot = k => dots.forEach((d, j) => d.setAttribute("aria-current", j === k ? "true" : "false"));
+  markDot(0);
   const tc = new THREE.Color(), to = new THREE.Color(), cc = new THREE.Color(cards[0].ringCore), co = new THREE.Color(cards[0].ringOuter);
   let cop = cards[0].ringOpacity, raf = 0, visible = true, t0 = performance.now(), prevT = t0;
   const frame = now => {
@@ -262,7 +287,7 @@ function mount(container) {
     st.smoothVel += ((st.scroll - st.prev) / dt - st.smoothVel) * (1 - Math.exp(-12 * dt)); st.prev = st.scroll;
     const hf = 1 - Math.exp(-6 * dt); st.shx += (st.hx - st.shx) * hf; st.shy += (st.hy - st.shy) * hf;
     const active = (Math.round(st.scroll) % count + count) % count;
-    if (active !== st.last) { st.last = active; if (live) live.textContent = `${active + 1} of ${count}: ${cards[active].title}`; }
+    if (active !== st.last) { st.last = active; markDot(active); if (live) live.textContent = `${active + 1} of ${count}: ${cards[active].title}`; }
     const fl = Math.floor(st.scroll), fr = st.scroll - fl, A = cards[(fl % count + count) % count], B = cards[((fl + 1) % count + count) % count];
     tc.set(A.ringCore).lerp(new THREE.Color(B.ringCore), fr); to.set(A.ringOuter).lerp(new THREE.Color(B.ringOuter), fr);
     const lerp = 1 - Math.exp(-8 * dt); cc.lerp(tc, lerp); co.lerp(to, lerp); cop += (THREE.MathUtils.lerp(A.ringOpacity, B.ringOpacity, fr) - cop) * lerp;
@@ -271,10 +296,10 @@ function mount(container) {
     const cv = THREE.MathUtils.clamp(st.smoothVel, -4.5, 4.5), idle = calm ? 0 : 1;
     entries.forEach(({ mesh, material }, i) => {
       const p = phase(i, st.scroll), ap = Math.abs(p), cf = Math.max(0, 1 - ap * 2.2);
-      mesh.position.x = p * spacingX; mesh.position.y = Math.sin(el * 1.45 + i) * .02 * cf * idle;
+      mesh.position.x = p * spacingX; mesh.position.y = 0;
       mesh.position.z = -.34 * Math.min(1, ap * ap) - Math.min(.18, Math.abs(cv) * .032);
-      mesh.rotation.y = p * Math.PI + ((Math.sin(el * 1.1) * .04 * idle + st.shx * .075) * cf) - cv * .045;
-      mesh.rotation.x = (Math.cos(el * .85) * .016 * idle - st.shy * .04) * cf; mesh.rotation.z = -cv * .014 * cf;
+      mesh.rotation.y = -THREE.MathUtils.clamp(p, -1.2, 1.2) * .38; // side cards face in, readable
+      mesh.rotation.x = 0; mesh.rotation.z = 0;
       const sc = THREE.MathUtils.lerp(1, SETTINGS.sideCardSize, THREE.MathUtils.smoothstep(ap, .15, .95)); mesh.scale.set(sc, sc, 1);
       const op = 1 - THREE.MathUtils.smoothstep(ap, 1.24, 1.56); material.uniforms.uOpacity.value = op; material.uniforms.uTime.value = el;
       mesh.visible = op > .005; mesh.renderOrder = Math.round((2.5 - ap) * 100);

@@ -821,6 +821,20 @@ section.first{position:relative;z-index:1}
 .start.lens-on .in ul{position:absolute!important;width:1px!important;height:1px!important;overflow:hidden!important;clip:rect(0 0 0 0)!important;margin:0!important}
 @media (max-width:860px){.start.lens-on .lens{height:var(--carousel-height-mobile)}}
 
+/* carousel controls: previous, dots, next, pause */
+.lens-controls{position:absolute;left:50%;bottom:8px;transform:translateX(-50%);display:flex;align-items:center;gap:6px;padding:4px;border-radius:999px;background:rgba(255,255,255,.55);-webkit-backdrop-filter:blur(14px) saturate(1.4);backdrop-filter:blur(14px) saturate(1.4);box-shadow:inset 0 1px rgba(255,255,255,.8),0 10px 26px rgba(184,58,71,.14);z-index:2;cursor:default}
+.lens-btn{display:grid;place-items:center;width:44px;height:44px;border:0;border-radius:50%;background:transparent;color:#1A1030;cursor:pointer;transition:background .2s,transform .12s}
+.lens-btn:hover{background:rgba(184,58,71,.1)}
+.lens-btn:active{transform:scale(.94)}
+.lens-btn svg{width:20px;height:20px;stroke:currentColor;stroke-width:1.8;fill:none}
+.lens-pause svg path[d^="M8"]{fill:currentColor;stroke:none}
+.lens-dots{display:flex;align-items:center}
+.lens-dot{display:grid;place-items:center;width:28px;height:44px;border:0;background:none;padding:0;cursor:pointer}
+.lens-dot span{width:8px;height:8px;border-radius:99px;background:rgba(26,16,48,.25);transition:width .3s cubic-bezier(.2,.7,.2,1),background .3s}
+.lens-dot:hover span{background:rgba(26,16,48,.5)}
+.lens-dot[aria-current="true"] span{width:22px;background:#B83A47}
+@media (prefers-reduced-motion:reduce){.lens-dot span{transition:none}}
+
 /* ---- layout controls applied (values live at the top of this file) ---- */
 .bar .in{max-width:var(--header-max)!important;padding-inline:var(--header-pad)!important}
 main .in{max-width:var(--site-max)!important;padding-inline:var(--site-pad)!important}
