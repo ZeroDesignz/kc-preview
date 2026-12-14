@@ -22,6 +22,7 @@ const SETTINGS = {
   bottomLine: "Conscious Conversations",            // small text, bottom-left of every card
   showCount: true,             // "01 / 04" in the top-right corner of each card
   titleSize: 1,                // size of the big card words: 1 = normal, 1.1 = 10% bigger, 0.9 = smaller
+  cardHeight: 1,               // height of every card: 1 = normal, 1.15 = 15% taller, 0.9 = shorter (the width stays the same)
   sideCardSize: 0.79,          // how big the side cards are next to the front card (1 = same size)
   turnSpeed: 1                 // autoplay speed: 1 = normal, 1.5 = faster, 0.7 = slower
 };
@@ -63,7 +64,7 @@ function readCards() {
 }
 
 /* ---------- Card faces, drawn on a canvas ---------- */
-const TEX_W = 768, TEX_H = 924;
+const TEX_W = 768, TEX_H = Math.round(924 * Math.max(.6, SETTINGS.cardHeight || 1));
 const SERIF = 'Newsreader, Georgia, serif', SANS = '"Hanken Grotesk", system-ui, sans-serif';
 function blob(ctx, x, y, r, rgb, a) {
   const g = ctx.createRadialGradient(x, y, 0, x, y, r);
@@ -160,7 +161,7 @@ function tween(from, to, dur, ease, onUpdate, onDone) {
 function mount(container) {
   const cards = readCards(), count = cards.length, calm = matchMedia("(prefers-reduced-motion: reduce)").matches, auto = SETTINGS.autoplay && !calm;
   if (!count) return false;
-  const CARD_W = 1.88, CARD_H = 2.26, ASPECT = CARD_W / CARD_H, PAD_X = .19, PAD_Y = .21;
+  const CARD_W = 1.88, CARD_H = 2.26 * Math.max(.6, SETTINGS.cardHeight || 1), ASPECT = CARD_W / CARD_H, PAD_X = .19, PAD_Y = .21;
   const PUX = PAD_X / (1 + 2 * PAD_X), PUY = PAD_Y / (1 + 2 * PAD_Y);
   const scene = new THREE.Scene(), camera = new THREE.PerspectiveCamera(38, 4 / 3, .1, 50); camera.position.set(0, 0, 5.88);
   const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true, powerPreference: "high-performance" });
