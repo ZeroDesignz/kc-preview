@@ -2,7 +2,10 @@
    A 3D optical lens card carousel (after "3D Optical Lens Card Carousel" by Sumit on CodePen),
    rebuilt without React, using the page's own four cards, words and colours.
    The plain list in the HTML stays as the readable version; this draws the cards on top of it. */
-import * as THREE from "./vendor/three.module.min.js";
+(function () {
+"use strict";
+const THREE = window.THREE;   // loaded just before this file by vendor/three.global.min.js
+if (!THREE) return;
 
 /* =====================================================================
    EDIT THE CAROUSEL HERE
@@ -287,4 +290,5 @@ function mount(container) {
   if (!box) return;
   try { const t = document.createElement("canvas"); if (!(t.getContext("webgl2") || t.getContext("webgl"))) return; if (mount(box)) section.classList.add("lens-on"); }
   catch (e) { console.warn("lens carousel off:", e); }
+})();
 })();
