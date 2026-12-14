@@ -815,7 +815,7 @@ section.first{position:relative;z-index:1}
 /* ---- closing card: clearer glass, no white edge ---- */
 .close .invite{border:0!important;outline:0;
   background:linear-gradient(160deg,rgba(255,255,255,.22) 0%,rgba(255,250,240,.08) 40%,rgba(255,247,238,.04) 70%,rgba(255,247,238,.10) 100%)!important;
-  -webkit-backdrop-filter:blur(6px) saturate(1.3)!important;backdrop-filter:blur(4px) saturate(2.5)!important;
+  -webkit-backdrop-filter:blur(6px) saturate(1.3)!important;backdrop-filter:blur(4px) saturate(1.5)!important;
   box-shadow:0 30px 70px rgba(26,16,48,.22)!important}
 
 .start::before,.start::after{opacity:.55}
