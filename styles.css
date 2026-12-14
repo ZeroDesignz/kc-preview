@@ -745,17 +745,18 @@ details:not([open]):hover{box-shadow:inset 0 0 0 1px rgba(184,58,71,.3),inset 0 
 .start li:nth-child(2){--tint:var(--card-2)}
 .start li:nth-child(3){--tint:var(--card-3)}
 .start li:nth-child(4){--tint:var(--card-4)}
-/* the number, top-left */
-.start li::before{content:counter(start,decimal-leading-zero)!important;position:relative!important;inset:auto!important;z-index:1!important;width:auto!important;height:auto!important;background:none!important;padding:0!important;font:300 clamp(40px,3.6vw,54px)/1 Newsreader,Georgia,serif;letter-spacing:-.02em;color:#1A1030;opacity:.92;transition:none!important}
+/* no number */
+.start li::before{content:none!important;display:none!important}
 .start li::after{display:none!important}
-/* the icon, very large, behind the words */
-.start li .ico{position:absolute!important;z-index:-1;top:14%;right:-22%;width:115%!important;height:auto!important;aspect-ratio:1;margin:0!important;border-radius:0!important;background:none!important;opacity:var(--card-icon-strength);pointer-events:none}
+/* the words, in the middle of the card */
+.start li{justify-content:center!important;align-items:center!important;text-align:center}
+.start li h3{position:relative;z-index:1;font-size:clamp(24px,2.45vw,35px)!important;line-height:1.08!important;letter-spacing:-.01em;text-wrap:balance;color:#1A1030;margin-top:-18%}
+/* the icon, large and see-through, low in the middle of the card, behind the words */
+.start li .ico{position:absolute!important;z-index:-1;left:50%;bottom:6%;top:auto!important;right:auto!important;transform:translateX(-50%);width:72%!important;height:auto!important;aspect-ratio:1;margin:0!important;border-radius:0!important;background:none!important;opacity:var(--card-icon-strength);pointer-events:none}
 .start li .ico svg{width:100%!important;height:100%!important;stroke:var(--card-icon-colour)!important;stroke-width:1.15!important}
-/* the words, bottom-left */
-.start li h3{position:relative;z-index:1;font-size:clamp(22px,2.1vw,30px)!important;line-height:1.08!important;letter-spacing:-.01em;text-wrap:balance;color:#1A1030}
-@media (max-width:1080px){.start ul{grid-template-columns:repeat(2,minmax(0,1fr))}.start li{aspect-ratio:3/2}.start li h3{font-size:clamp(22px,2.8vw,30px)!important}.start li .ico{top:-8%;right:-8%;width:62%!important}}
-@media (max-width:560px){.start ul{grid-template-columns:1fr;gap:12px!important}.start li{aspect-ratio:auto;min-height:230px;flex-direction:column!important;align-items:flex-start!important;padding:22px!important}
-  .start li::before{transform:none!important;font-size:40px}.start li .ico{top:-6%;right:-10%;width:70%!important}.start li h3{font-size:24px!important;max-width:85%}}
+@media (max-width:1080px){.start ul{grid-template-columns:repeat(2,minmax(0,1fr))}.start li{aspect-ratio:4/3}.start li h3{font-size:clamp(24px,3.2vw,35px)!important;margin-top:-14%}.start li .ico{width:44%!important;bottom:4%}}
+@media (max-width:560px){.start ul{grid-template-columns:1fr;gap:12px!important}.start li{aspect-ratio:auto;min-height:260px;padding:22px!important}
+  .start li h3{font-size:28px!important;max-width:90%;margin-top:-22%}.start li .ico{width:42%!important;bottom:5%}}
 
 /* ---- First time joining us: the three points fill the card, evenly spaced ---- */
 .pass{display:flex!important;flex-direction:column;padding:12px 30px!important}
@@ -820,6 +821,9 @@ section.first{position:relative;z-index:1}
   box-shadow:0 30px 70px rgba(26,16,48,.22)!important}
 
 .start::before,.start::after{opacity:.55}
+
+/* topic card: the line between "This week's topic" and the topic */
+.kc-cc .kcx-tw-head hr{width:100%;height:0;margin:6px 0;border:0;border-top:1px solid rgba(74,44,42,.22)}
 
 /* ---- layout controls applied (values live at the top of this file) ---- */
 .bar .in{max-width:var(--header-max)!important;padding-inline:var(--header-pad)!important}
