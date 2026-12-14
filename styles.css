@@ -596,7 +596,7 @@ details:hover{transform:translateY(-2px);box-shadow:inset 0 1px 0 #fff,0 16px 40
 /* ---- kc-rhythm ---- */
 /* Section rhythm: every section from the podcast down uses the podcast's spacing, top and bottom */
 .kc-cc.kc-cc.kc-cc.kc-cc .kcx-tw{padding-top:88px!important;padding-bottom:88px!important}
-.start .in{padding-block:88px!important}
+.start .in{padding-block:0px!important}
 .first{padding-block:88px!important}
 .close .in{padding-block:88px!important}
 @media (max-width:860px){.kc-cc.kc-cc.kc-cc.kc-cc .kcx-tw{padding-top:64px!important;padding-bottom:64px!important}
@@ -686,7 +686,7 @@ details:not([open]):hover{box-shadow:inset 0 0 0 1px rgba(184,58,71,.3),inset 0 
 .kc-cc.kc-cc.kc-cc.kc-cc.kc-cc .kcx-tw{padding-top:0!important}
 /* 50px between every section from the podcast down */
 .kc-cc.kc-cc.kc-cc.kc-cc.kc-cc .kcx-tw{padding-bottom:50px!important}
-.start .in{padding-top:0!important;padding-bottom:50px!important}
+.start .in{padding-top:0!important;padding-bottom:0px!important}
 .first{padding-top:50px!important;padding-bottom:50px!important}
 .close .in{padding-top:50px!important;padding-bottom:50px!important}
 /* By taking part: keep the soft glows inside the section now that it has less padding, so its edges blend */
@@ -821,6 +821,7 @@ section.first{position:relative;z-index:1}
 .start.lens-on .in ul{position:absolute!important;width:1px!important;height:1px!important;overflow:hidden!important;clip:rect(0 0 0 0)!important;margin:0!important}
 @media (max-width:860px){.start.lens-on .lens{height:var(--carousel-height-mobile)}}
 
+.start.lens-on::before,.start.lens-on::after{opacity:.55}
 /* carousel controls: previous, dots, next, pause */
 .lens-controls{position:absolute;left:50%;bottom:8px;transform:translateX(-50%);display:flex;align-items:center;gap:6px;padding:4px;border-radius:999px;background:rgba(255,255,255,.55);-webkit-backdrop-filter:blur(14px) saturate(1.4);backdrop-filter:blur(14px) saturate(1.4);box-shadow:inset 0 1px rgba(255,255,255,.8),0 10px 26px rgba(184,58,71,.14);z-index:2;cursor:default}
 .lens-btn{display:grid;place-items:center;width:44px;height:44px;border:0;border-radius:50%;background:transparent;color:#1A1030;cursor:pointer;transition:background .2s,transform .12s}

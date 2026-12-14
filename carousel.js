@@ -20,8 +20,11 @@ const SETTINGS = {
   restartAfter: 5.5,           // seconds the autoplay waits after someone touches the carousel
   topLine: [""],   // small text, top-left of every card
   // bottomLine: "Conscious Conversations",            // small text, bottom-left of every card
-  showCount: true,             // "01 / 04" in the top-right corner of each card
-  iconStrength: 0.18,          // how see-through the big background icon is: 0 = invisible, 0.18 = soft, 0.4 = strong
+  showCount: true,             // the big number (01, 02…) in the top-left corner of each card
+  glassOpacity: 0.38,          // how solid the frosted glass is: 0.2 = very clear, 0.6 = milky
+  glassTint: 0.35,             // how much of each card's colour tints the glass: 0 = plain white glass, 0.6 = strong colour
+  iconStrength: 0.2,           // how see-through the big background icon is: 0 = invisible, 0.2 = soft, 0.4 = strong
+  iconColour: "#B83A47",       // colour of the big background icon (leave as "" to use each card's text colour)
   titleSize: 1,                // size of the big card words: 1 = normal, 1.1 = 10% bigger, 0.9 = smaller
   cardWidth: 1,                // width of every card: 1 = normal, 1.2 = 20% wider, 0.9 = narrower (the height stays the same)
   cardHeight: 1.5,               // height of every card: 1 = normal, 1.15 = 15% taller, 0.9 = shorter (the width stays the same)
@@ -49,7 +52,7 @@ const CARD_COLOURS = [
     text: "#1A1030", edgeGlowA: "#E8906A", edgeGlowB: "#B83A47", lightInner: "#F4A88A", lightOuter: "#D9707A", lightStrength: 0.58 },
   // 4: the site's rose
   { background: "#B83A47", glowTop: "#C9465A", glowCenter: "", glowBottomLeft: "#7E2F45", glowBottomRight: "#E8906A", glowTopLeft: "", glowTopRight: "#D9707A",
-    text: "#FFF7EE", edgeGlowA: "#B83A47", edgeGlowB: "#F6C744", lightInner: "#D9707A", lightOuter: "#B83A47", lightStrength: 0.62 }
+    text: "#1A1030", edgeGlowA: "#B83A47", edgeGlowB: "#F6C744", lightInner: "#D9707A", lightOuter: "#B83A47", lightStrength: 0.62 }
 ];
 /* The carousel's height is set at the top of styles.css (--carousel-height). */
 /* ===================================================================== */
@@ -87,13 +90,18 @@ function drawCard(canvas, card, i, n) {
   // Layout: the icon very large in the background, the number top-left and the card's words bottom-left on top of it.
   const ctx = canvas.getContext("2d"), w = TEX_W, h = TEX_H, pad = w * .09;
   ctx.clearRect(0, 0, w, h);
-  ctx.fillStyle = card.base; ctx.fillRect(0, 0, w, h);
-  for (const [x, y, r, rgb, a] of card.blobs) blob(ctx, w * x, h * y, w * r, rgb, a);
+  // frosted glass: a see-through white pane, lightly tinted with the card's colour, brighter at the top
+  ctx.fillStyle = `rgba(255,255,255,${SETTINGS.glassOpacity})`; ctx.fillRect(0, 0, w, h);
+  ctx.globalAlpha = SETTINGS.glassTint; ctx.fillStyle = card.base; ctx.fillRect(0, 0, w, h);
+  for (const [x, y, r, rgb, a] of card.blobs) blob(ctx, w * x, h * y, w * r, rgb, a * .7);
+  ctx.globalAlpha = 1;
+  const sheen = ctx.createLinearGradient(0, 0, w * .35, h * .55); sheen.addColorStop(0, "rgba(255,255,255,.55)"); sheen.addColorStop(1, "rgba(255,255,255,0)");
+  ctx.fillStyle = sheen; ctx.fillRect(0, 0, w, h);
   const ink = a => `rgba(${card.ink},${a})`;
   ctx.textBaseline = "alphabetic"; ctx.textAlign = "left";
   // the card's icon, very large, behind everything else (the back layer)
   if (card.icon) { const big = Math.min(w, h) * 1.05, s = big / 24; ctx.save(); ctx.translate(w * .58, h * .46); ctx.scale(s, s); ctx.translate(-12, -12);
-    ctx.globalAlpha = SETTINGS.iconStrength; ctx.strokeStyle = ink(1); ctx.lineWidth = 1.15; ctx.lineCap = "round"; ctx.lineJoin = "round";
+    ctx.globalAlpha = SETTINGS.iconStrength; ctx.strokeStyle = SETTINGS.iconColour || ink(1); ctx.lineWidth = 1.15; ctx.lineCap = "round"; ctx.lineJoin = "round";
     ctx.stroke(new Path2D(card.icon)); ctx.restore(); }
   // number (front layer, drawn on top of the icon)
   if (SETTINGS.showCount) { const ns = w * .17; ctx.fillStyle = ink(.92); ctx.font = `300 ${Math.round(ns)}px ${SERIF}`;
@@ -111,8 +119,6 @@ function drawCard(canvas, card, i, n) {
   const top = (SETTINGS.topLine || []).filter(Boolean);
   if (top.length) { ctx.font = small; ctx.fillStyle = ink(.82);
     const ty = base - (lines.length - 1) * lh - size - w * .03; top.forEach((t, k) => ctx.fillText(t, pad, ty - (top.length - 1 - k) * w * .046)); }
-  // a thin rule under the number
-  ctx.fillStyle = ink(.28); ctx.fillRect(pad, pad + w * .2, w * .12, Math.max(2, w * .003));
 }
 
 /* ---------- Shaders (the lens warp, the halo, and the glows at the top and bottom) ---------- */
@@ -134,14 +140,14 @@ for(int i=-6;i<=6;i++){float fi=float(i)/6.0;float wg=exp(-2.4*fi*fi);vec2 off=v
 acc.r+=texture2D(uMap,clamp(su+off+vec2(ca*od,0.0),0.002,0.998)).r*wg;acc.g+=texture2D(uMap,clamp(su+off,0.002,0.998)).g*wg;
 acc.b+=texture2D(uMap,clamp(su+off-vec2(ca*od,0.0),0.002,0.998)).b*wg;tw+=wg;}
 color=acc/tw;float rib=exp(-pow((dy+0.01*sin(uTime*1.2))*10.5,2.0));vec3 sc=mix(color*1.28+0.16,vec3(0.96,0.98,1.0),0.48);
-color=mix(color,sc,rib*ws*0.42);float sh=smoothstep(0.28,0.5,abs(dy));vec3 ip=mix(uHaloColorA,uHaloColorB,smoothstep(0.2,0.85,vWarp));
-color=mix(color,ip,sh*pow(ws,1.3)*0.32);}else{color=texture2D(uMap,clamp(su,0.001,0.999)).rgb;}
+color=mix(color,sc,rib*ws*0.16);float sh=smoothstep(0.28,0.5,abs(dy));vec3 ip=mix(uHaloColorA,uHaloColorB,smoothstep(0.2,0.85,vWarp));
+color=mix(color,ip,sh*pow(ws,1.3)*0.12);}else{color=texture2D(uMap,clamp(su,0.001,0.999)).rgb;}float ta=texture2D(uMap,clamp(su,0.001,0.999)).a;
 if(gl_FrontFacing&&ws<0.05){color+=vec3(smoothstep(0.85,0.0,length(cu-vec2(0.25,0.85)))*0.04);}
 float oe=smoothstep(0.12,0.78,vWarp);float tb=smoothstep(0.18,0.5,abs(dy));
 float hf=exp(-max(d,0.0)*16.5)*oe*(0.25+0.75*tb);float hr=exp(-abs(d)*34.0)*oe*tb;
 vec3 hc=mix(uHaloColorA,uHaloColorB,clamp(smoothstep(0.0,0.08,max(d,0.0))*0.65+0.35*vWarp,0.0,1.0));
-float ha=clamp(hf*0.86+hr*0.6,0.0,0.95);float qe=min(min(vUv.x,1.0-vUv.x),min(vUv.y,1.0-vUv.y));ha*=smoothstep(0.0,0.09,qe);vec3 fc=mix(hc,color,mask);fc+=hc*hr*0.42*mask;
-float fa=max(mask,ha)*uOpacity;if(fa<0.004)discard;gl_FragColor=vec4(fc*fa,fa);}`;
+float ha=clamp(hf*0.34+hr*0.28,0.0,0.6);float qe=min(min(vUv.x,1.0-vUv.x),min(vUv.y,1.0-vUv.y));ha*=smoothstep(0.0,0.09,qe);vec3 fc=mix(hc,color,mask);fc+=hc*hr*0.12*mask;float rim=exp(-abs(d)*260.0)*mask;fc=mix(fc,vec3(1.0),rim*0.75);
+float fa=max(mask*max(ta,rim*0.9),ha)*uOpacity;if(fa<0.004)discard;gl_FragColor=vec4(fc*fa,fa);}`;
 const RING_VS = `varying vec2 vUv;void main(){vUv=uv;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.0);}`;
 const RING_FS = `uniform vec3 uCoreColor;uniform vec3 uOuterColor;uniform float uIntensity;uniform float uTime;varying vec2 vUv;
 void main(){vec2 p=(vUv-0.5)*2.0;float r=length(p);if(r>=1.0)discard;float core=exp(-r*r*6.5);float mist=exp(-r*r*2.4)*0.55;
