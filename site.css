@@ -1,0 +1,46 @@
+/* Kink Collective - shared across every page: the full site menu.
+   Loaded after styles.css. */
+
+/* ============================================================
+   MENU CONTROLS
+   ============================================================ */
+:root{
+  --menu-gap:26px;            /* space between menu items, desktop */
+  --menu-collapse:1100px;     /* below this width the menu folds into the Menu button (keep in sync with the @media lines below) */
+}
+
+.bar .logo{flex:none}
+.links{gap:var(--menu-gap)!important;align-items:center}
+.links a,.drop-btn{white-space:nowrap}
+.links a[aria-current="page"]{color:#B83A47;text-decoration-color:currentColor}
+
+/* dropdowns: Programs and Resources */
+.drop{position:relative}
+.drop-btn{display:inline-flex;align-items:center;gap:7px;padding:11px 0;border:0;background:none;cursor:pointer;
+  font:16px "Hanken Grotesk",system-ui,sans-serif;color:#5C4A63;transition:color .2s}
+.drop-btn::after{content:"";width:7px;height:7px;margin-top:-4px;border-right:1.5px solid currentColor;border-bottom:1.5px solid currentColor;transform:rotate(45deg);transition:transform .25s}
+.drop:hover .drop-btn,.drop-btn[aria-expanded="true"]{color:#B83A47}
+.drop-btn[aria-expanded="true"]::after{transform:rotate(225deg);margin-top:4px}
+.sub{position:absolute;top:100%;left:-18px;z-index:30;display:flex;flex-direction:column;min-width:260px;padding:10px;border-radius:18px;
+  background:linear-gradient(160deg,rgba(255,255,255,.97),rgba(255,247,238,.94));-webkit-backdrop-filter:blur(18px) saturate(1.4);backdrop-filter:blur(18px) saturate(1.4);
+  border:1px solid rgba(255,255,255,.9);box-shadow:inset 0 1px #fff,0 22px 50px rgba(26,16,48,.16);
+  opacity:0;visibility:hidden;transform:translateY(6px);transition:opacity .2s,transform .2s,visibility 0s .2s}
+.sub::before{content:"";position:absolute;left:0;right:0;top:-10px;height:10px}  /* keeps hover alive across the gap */
+.drop:hover .sub,.drop:focus-within .sub,.drop.open .sub{opacity:1;visibility:visible;transform:none;transition:opacity .2s,transform .2s}
+.sub a{padding:10px 14px!important;border-radius:10px;font-size:15.5px!important;color:#1A1030!important;text-decoration:none!important;transition:background .2s,color .2s}
+.sub a:hover{background:rgba(184,58,71,.08);color:#B83A47!important}
+
+/* folded menu (tablets and phones) */
+@media (max-width:1100px){
+  .menu{display:block!important}
+  .bar .in{flex-wrap:wrap;gap:0 12px;min-height:70px}
+  .links{display:none!important;order:3;width:100%;flex-direction:column;align-items:stretch;gap:0!important;padding:6px 0 16px}
+  .links.on{display:flex!important}
+  .links>a,.drop-btn{padding:13px 0!important;border-top:1px solid #F1D8C4;width:100%;text-align:left}
+  .drop-btn{justify-content:space-between}
+  .sub{position:static;opacity:1;visibility:visible;transform:none;display:none;min-width:0;padding:0 0 8px 14px;border:0;border-radius:0;background:none;box-shadow:none;-webkit-backdrop-filter:none;backdrop-filter:none}
+  .drop.open .sub{display:flex}
+  .drop:hover .sub{display:none}
+  .drop.open:hover .sub{display:flex}
+  .sub a{padding:9px 0!important;white-space:normal}
+}
