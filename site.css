@@ -44,3 +44,14 @@
   .drop.open:hover .sub{display:flex}
   .sub a{padding:9px 0!important;white-space:normal}
 }
+
+/* ---- Work With Us button in the header, on every page ---- */
+.bar .links{margin-left:auto}
+.bar .bar-cta{display:inline-flex!important;flex:none;min-height:42px;padding:0 20px;font-size:15.5px;margin-left:28px}
+.sub-note{padding:6px 14px 4px;font-size:12px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:#B8506A}
+@media (max-width:1100px){
+  .bar .bar-cta{margin-left:auto;min-height:40px;padding:0 16px;font-size:15px}
+  .sub-note{padding:4px 0 2px}
+}
+/* phones: the hero bar and the sticky bar already carry Work With Us, so the header keeps just the logo and Menu */
+@media (max-width:560px){.bar .bar-cta{display:none!important}.menu{margin-left:auto}}

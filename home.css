@@ -132,3 +132,30 @@
 /* ---- closing glitter rises only a little into the testimonials, so the cards stay clear ---- */
 .home{--blend-amount:.28}
 @media (max-width:860px){.home{--blend-amount:.14}}
+
+/* ---- People Before Kink: the three starting points, as a short numbered list ---- */
+.pbk{padding-top:var(--section-space)}
+.pbk-text p{margin:18px 0 26px!important}
+.pbk-sub{font:600 13px/1.4 "Hanken Grotesk",system-ui,sans-serif!important;letter-spacing:.08em;text-transform:uppercase;color:#B8506A}
+.pbk-list{counter-reset:b;margin:12px 0 30px;padding:0;list-style:none}
+.pbk-list li{counter-increment:b;display:grid;grid-template-columns:44px 1fr;align-items:baseline;padding:12px 0;border-top:1px solid #F1D8C4;font:400 clamp(20px,1.7vw,23px)/1.3 Newsreader,Georgia,serif;color:#1A1030}
+.pbk-list li::before{content:counter(b);font:300 30px/1 Newsreader,Georgia,serif;color:#B83A47}
+.pbk-list li span{grid-column:2;display:block;margin-top:4px;font:15.5px/1.5 "Hanken Grotesk",system-ui,sans-serif;color:#5C4A63}
+.pbk{align-items:start}
+.pbk-video{position:sticky;top:96px}
+@media (max-width:860px){.pbk-video{position:relative;top:auto}}
+
+/* ---- section lines under the headings ---- */
+.paths-lede{margin-top:12px;font-size:17px;color:#5C4A63}
+
+/* ---- Programs: four cards, from a weekend to a year ---- */
+.programs{border-top:0}
+.programs ul{grid-template-columns:repeat(4,minmax(0,1fr))}
+.programs .path-body{padding:22px 22px 26px}
+.programs .path-body h3{font-size:clamp(22px,1.8vw,26px)}
+.programs .path-body p:not(.when):not(.price){font-size:15.5px}
+.price{margin-top:16px;padding-top:14px;border-top:1px solid rgba(184,58,71,.14);font-size:14.5px!important;font-weight:600;color:#1A1030!important}
+.programs li img{aspect-ratio:1/1}
+@media (max-width:1080px){.programs ul{grid-template-columns:1fr 1fr}
+  .programs li:last-child{grid-column:auto;flex-direction:column}.programs li:last-child img{width:100%}.programs li img{aspect-ratio:4/3}}
+@media (max-width:700px){.programs ul{grid-template-columns:1fr}.programs li img,.programs li:last-child img{aspect-ratio:var(--path-photo-shape)}}
