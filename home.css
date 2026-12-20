@@ -130,7 +130,7 @@
 @media (min-width:861px){.home .hero .in>.hero-intro{top:auto!important;bottom:0;width:330px!important;max-width:330px!important}}
 
 /* ---- closing glitter rises only a little into the testimonials, so the cards stay clear ---- */
-.home{--blend-amount:.28}
+.home{--blend-amount:.2}
 @media (max-width:860px){.home{--blend-amount:.14}}
 
 /* ---- People Before Kink: the three starting points, as a short numbered list ---- */
@@ -159,3 +159,22 @@
 @media (max-width:1080px){.programs ul{grid-template-columns:1fr 1fr}
   .programs li:last-child{grid-column:auto;flex-direction:column}.programs li:last-child img{width:100%}.programs li img{aspect-ratio:4/3}}
 @media (max-width:700px){.programs ul{grid-template-columns:1fr}.programs li img,.programs li:last-child img{aspect-ratio:var(--path-photo-shape)}}
+
+/* ============================================================
+   LAYOUT PASS (Dec 20): rhythm and density
+   ============================================================ */
+/* People Before Kink: video and words centred on each other, no empty tail under the video */
+.home .pbk{align-items:center;padding-bottom:var(--space-8)}
+.home .pbk-video{position:relative;top:auto}
+.home .paths:not(.programs){padding-top:var(--space-8)}
+/* honesty card into Programs: one gap, not two */
+.home .honest{padding-bottom:0}
+/* testimonials: the first nine lines, then "Read the full story" */
+.voices-track:not(.short) li{gap:20px}
+.voices-track:not(.short) blockquote p{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:9;line-clamp:9;overflow:hidden}
+.voices-track:not(.short) li.open blockquote p{display:block;-webkit-line-clamp:unset;line-clamp:unset}
+.vmore{align-self:flex-start;min-height:44px;padding:0;border:0;background:none;cursor:pointer;font:600 15px "Hanken Grotesk",system-ui,sans-serif;color:#B83A47;
+  text-decoration:underline;text-decoration-color:rgba(184,58,71,.35);text-underline-offset:5px;transition:text-decoration-color .2s}
+.vmore:hover{text-decoration-color:currentColor}
+.voices-track:not(.short) li{justify-content:flex-start}
+.voices-track:not(.short) .who{margin-top:auto}

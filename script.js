@@ -42,3 +42,15 @@ document.addEventListener('keydown',function(e){if(e.key==='Escape')ds.forEach(s
 var t=document.querySelector('.voices-track');if(!t)return;
 document.querySelectorAll('.vbtn').forEach(function(b){b.addEventListener('click',function(){var c=t.querySelector('li');var step=c?c.getBoundingClientRect().width+20:400;t.scrollBy({left:step*Number(b.dataset.dir),behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'})})});
 }catch(e){}})();
+
+/* Testimonials: long quotes show nine lines with a "Read the full story" button */
+(function(){try{
+document.querySelectorAll('.voices-track:not(.short) li').forEach(function(li,i){
+  var p=li.querySelector('blockquote p');if(!p)return;
+  if(p.scrollHeight<=p.clientHeight+2)return;
+  var b=document.createElement('button');b.type='button';b.className='vmore';b.textContent='Read the full story';
+  var id='vq'+i;p.id=id;b.setAttribute('aria-controls',id);b.setAttribute('aria-expanded','false');
+  b.addEventListener('click',function(){var o=li.classList.toggle('open');b.setAttribute('aria-expanded',String(o));b.textContent=o?'Show less':'Read the full story'});
+  li.querySelector('blockquote').after(b);
+});
+}catch(e){}})();

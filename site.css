@@ -55,3 +55,19 @@
 }
 /* phones: the hero bar and the sticky bar already carry Work With Us, so the header keeps just the logo and Menu */
 @media (max-width:560px){.bar .bar-cta{display:none!important}.menu{margin-left:auto}}
+
+/* ============================================================
+   SPACING SCALE (every page)
+   One 4px-based scale. Sections breathe with --section-space (home.css: 88px desktop, 56px phones);
+   where two cream sections meet, only one side keeps its space so gaps never double.
+   ============================================================ */
+:root{
+  --space-1:4px;  --space-2:8px;  --space-3:12px; --space-4:16px; --space-5:24px;
+  --space-6:32px; --space-7:48px; --space-8:64px; --space-9:88px;
+}
+
+/* footer on phones: full-width link lists, so long names stay on one or two lines */
+@media (max-width:560px){
+  footer .cols{padding-inline:0!important}
+  footer .cols>div+div{grid-template-columns:1fr!important}
+}

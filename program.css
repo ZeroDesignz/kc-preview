@@ -17,7 +17,7 @@
 .program .hero h1 em{white-space:nowrap}
 @media (max-width:560px){.program .hero h1 em{white-space:normal}}
 @media (min-width:861px){.program .hero .in>.hero-intro{top:auto!important;bottom:0;width:460px!important;max-width:460px!important}}
-.program{--blend-amount:.3}
+.program{--blend-amount:.16}
 @media (max-width:860px){.program{--blend-amount:.14}}
 .program h2 em{font-style:normal;color:#B8506A}
 
@@ -139,3 +139,6 @@
 @media (max-width:960px){.phero-photo{justify-self:center;max-width:380px}}
 @media (min-width:961px){.phero{padding-block:44px 72px}.phero h1{font-size:clamp(44px,4.6vw,70px)}.phero-lede{margin:20px 0 28px}.phero-photo{max-width:410px}}
 .phero-photo img{height:auto}
+
+/* LAYOUT PASS: the questions get their own space before the gold closing card */
+.program .first.details{padding-bottom:var(--section-space)!important}
