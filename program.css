@@ -1,0 +1,101 @@
+/* Kink Collective - program pages (weekend intensive, 12-week mentorship, Leather Unveiled, membership)
+   Loaded after styles.css, site.css and home.css. Every program page uses the same parts in the same order:
+   hero, why (rose), who it's for, what you'll learn, the journey (yellow), People Before Kink,
+   testimonials, facilitators, details and questions, closing card. */
+
+/* ============================================================
+   PROGRAM PAGE CONTROLS
+   ============================================================ */
+:root{
+  --program-hero-focus:50% 40%;   /* which part of the hero photo stays in view */
+  --learn-columns:3;              /* "What you will learn" cards per row, desktop */
+}
+
+/* ---- hero ---- */
+.program .hero>img{object-position:var(--program-hero-focus)!important}
+.program .hero h1{max-width:12.5em}
+.program .hero h1 em{white-space:nowrap}
+@media (max-width:560px){.program .hero h1 em{white-space:normal}}
+@media (min-width:861px){.program .hero .in>.hero-intro{top:auto!important;bottom:0;width:460px!important;max-width:460px!important}}
+.program{--blend-amount:.3}
+@media (max-width:860px){.program{--blend-amount:.14}}
+.program h2 em{font-style:normal;color:#B8506A}
+
+/* ---- who it's for: words on the left, a glass checklist on the right ---- */
+.who{display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);gap:56px;align-items:start;padding-block:var(--section-space)}
+.who-head p{margin:20px 0 26px;font:400 clamp(20px,1.7vw,24px)/1.4 Newsreader,Georgia,serif;color:#3A2A44}
+.who-tags{display:flex;flex-wrap:wrap;gap:8px}
+.who-tags li{padding:7px 14px;border-radius:999px;background:rgba(184,58,71,.09);color:#B83A47;font-size:14px;font-weight:600}
+.who-card{padding:30px 32px;border-radius:24px;background:linear-gradient(160deg,rgba(255,255,255,.85),rgba(255,247,238,.6));border:1px solid rgba(255,255,255,.9);box-shadow:inset 0 1px #fff,0 18px 44px rgba(184,58,71,.10)}
+.who-lead{margin-bottom:8px;font:400 26px/1.2 Newsreader,Georgia,serif;color:#1A1030}
+.who-card ul{display:grid;grid-template-columns:1fr 1fr;column-gap:28px}
+.who-card li{position:relative;padding:14px 0 14px 30px;border-top:1px solid rgba(184,58,71,.14);font-size:16px;line-height:1.5;color:#3A2A44}
+.who-card li::before{content:"";position:absolute;left:2px;top:19px;width:16px;height:9px;border-left:2px solid #B83A47;border-bottom:2px solid #B83A47;transform:rotate(-45deg)}
+@media (max-width:1080px){.who{grid-template-columns:1fr;gap:32px}}
+@media (max-width:640px){.who-card{padding:22px 20px}.who-card ul{grid-template-columns:1fr}}
+
+/* ---- what you'll learn: six tinted glass cards ---- */
+.learn{position:relative;padding-block:var(--section-space);background:linear-gradient(180deg,#FFF7EE,#FBE6DA 50%,#FFF7EE)}
+.learn ul{display:grid;grid-template-columns:repeat(var(--learn-columns),minmax(0,1fr));gap:16px;margin-top:40px}
+.learn li{--tint:var(--card-1);position:relative;overflow:hidden;isolation:isolate;padding:28px 28px 30px;border-radius:24px;
+  background:linear-gradient(155deg,rgba(255,255,255,.55) 0%,rgba(255,255,255,0) 48%),color-mix(in srgb,var(--tint) var(--card-tint),rgba(255,255,255,var(--card-glass)));
+  -webkit-backdrop-filter:blur(18px) saturate(1.4);backdrop-filter:blur(18px) saturate(1.4);border:1px solid rgba(255,255,255,.75);box-shadow:inset 0 1px rgba(255,255,255,.9),0 18px 40px rgba(184,58,71,.10)}
+.learn li:nth-child(3n+2){--tint:var(--card-2)}
+.learn li:nth-child(3n){--tint:var(--card-3)}
+.learn .num{display:block;margin-bottom:22px;font:300 44px/1 Newsreader,Georgia,serif;color:#B83A47;opacity:.85}
+.learn h3{font-size:clamp(23px,2vw,28px);line-height:1.12;letter-spacing:-.01em;text-wrap:balance}
+.learn li p{margin-top:12px;font-size:16px;line-height:1.55;color:#5C4A63}
+.learn li::after{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;border-radius:inherit;
+  background:linear-gradient(115deg,transparent 30%,rgba(255,255,255,.7) 47%,rgba(255,255,255,.18) 53%,transparent 68%) no-repeat;background-size:250% 100%;background-position:230% 0;transition:background-position 1.1s cubic-bezier(.2,.7,.2,1)}
+.learn li:hover::after{background-position:-60% 0}
+@media (max-width:1080px){.learn ul{grid-template-columns:1fr 1fr}}
+@media (max-width:640px){.learn ul{grid-template-columns:1fr}.learn li{padding:22px}}
+
+/* ---- the journey: the yellow card, one white glass column a day ---- */
+.journey{padding-block:var(--section-space) 0}
+.journey-card{padding:44px 10px 10px;border-radius:28px;background:#F6C744;border:1px solid rgba(255,255,255,.45);box-shadow:inset 0 1px rgba(255,255,255,.5),0 28px 64px -16px rgba(150,100,20,.45)}
+.journey-head{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:20px 48px;align-items:end;padding:0 30px 30px}
+.journey-head h2{color:#B8506A}
+.journey-head p{font:400 clamp(19px,1.6vw,22px)/1.4 Newsreader,Georgia,serif;color:#1A1030}
+.journey-days{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:0;padding:20px;list-style:none;border-radius:20px;
+  background:linear-gradient(180deg,rgba(255,255,255,.22),rgba(255,255,255,.07) 45%,rgba(255,255,255,.12));-webkit-backdrop-filter:blur(22px) saturate(1.3);backdrop-filter:blur(22px) saturate(1.3);
+  border:1px solid rgba(255,255,255,.45);border-top-color:rgba(255,255,255,.8);box-shadow:inset 0 1px rgba(255,255,255,.6),0 18px 40px rgba(150,100,20,.22)}
+.journey-days li{padding:24px 24px 26px;border-radius:16px;background:linear-gradient(180deg,rgba(255,255,255,.92),rgba(255,250,236,.82));box-shadow:inset 0 1px #fff,0 6px 16px rgba(74,44,42,.08)}
+.journey-days .day{font-size:13px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:#9A6A2A}
+.journey-days h3{margin:10px 0;font-size:clamp(22px,1.9vw,26px);line-height:1.15}
+.journey-days li p:not(.day){font-size:15.5px;line-height:1.55;color:#4A2C2A}
+@media (max-width:860px){.journey-card{padding-top:30px}.journey-head{grid-template-columns:1fr;padding:0 20px 22px}.journey-days{grid-template-columns:1fr;padding:12px}}
+
+/* ---- People Before Kink: the four pairs ---- */
+.pbk-pairs{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:64px;align-items:center;padding-block:var(--section-space)}
+.pbk-pairs p{margin-top:20px;font-size:17px;line-height:1.6;color:#5C4A63}
+.pbk-pairs .choice{padding:20px 22px;border-radius:18px;background:rgba(184,58,71,.07);color:#3A2A44}
+.pbk-pairs .choice b{color:#B83A47}
+.pairs li{padding:16px 0;border-top:1px solid #F1D8C4;font:300 clamp(30px,3.4vw,46px)/1.1 Newsreader,Georgia,serif;letter-spacing:-.02em;color:#1A1030}
+.pairs li:last-child{border-bottom:1px solid #F1D8C4}
+.pairs em{font-style:normal;color:#B8506A}
+@media (max-width:860px){.pbk-pairs{grid-template-columns:1fr;gap:28px}}
+
+/* ---- testimonials: shorter quotes, so shorter cards ---- */
+.voices-track.short li{flex-basis:min(380px,86vw);justify-content:center}
+.voices-track.short blockquote p{font:400 clamp(19px,1.6vw,22px)/1.45 Newsreader,Georgia,serif;color:#1A1030}
+.voices-track.short blockquote p::first-letter{font:inherit;color:#B8506A}
+.program .voices-head{margin-bottom:30px}
+
+/* ---- facilitators ---- */
+.hosts .hosts-lede{margin:22px 0 16px;font:400 clamp(20px,1.7vw,24px)/1.4 Newsreader,Georgia,serif;color:#1A1030}
+.hosts p:not(.hosts-lede){font-size:17px;line-height:1.6;color:#5C4A63}
+.hosts figure img{object-position:50% 40%}
+
+/* ---- details: the facts card beside the questions ---- */
+.details .pass b{margin-bottom:4px}
+.details .ans a{color:#B83A47}
+
+/* ---- closing card: second link beside the button ---- */
+.program .invite-cta{position:relative;z-index:2;display:flex;flex-wrap:wrap;align-items:center;gap:12px 22px;margin:-12px 0 34px}
+.program .invite-cta .btn{background:#1A1030;color:#FFF7EE;box-shadow:0 8px 22px rgba(26,16,48,.3)}
+.program .invite-cta .btn:hover{background:#B83A47}
+.program .invite-cta .more{color:#1A1030;text-decoration-color:rgba(26,16,48,.35)}
+
+@media (prefers-reduced-motion:reduce){.learn li::after{transition:none}}
+@media (max-width:860px){.program .hero::after{background:linear-gradient(rgba(14,7,9,.45),rgba(14,7,9,.55) 40%,rgba(14,7,9,.82))!important}}
